@@ -1,42 +1,54 @@
-name: Deploy to GitHub Pages
+# Deploy to the server on every push (set up 2026-11-21).
+# The server does the work (scripts/server-deploy/bekya-deploy in BekiaBack): pull, build, migrate with a
+# backup first (API), switch to the new build, health check, roll back if it fails.
+# The DEPLOY_SSH_KEY secret can only start this deploy on the server — no shell, no files, no DB.
+# Manual run (Actions → Deploy → Run workflow): deploy | force (rebuild + restart) | check (build test only).
+name: Deploy
 
 on:
   push:
-    branches: [main]
+    branches: [revamp/nextjs]
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "deploy = new commits only · force = rebuild and restart · check = build test, nothing goes live"
+        type: choice
+        options: [deploy, force, check]
+        default: deploy
+
+concurrency:
+  group: deploy-${{ github.ref_name }}
+  cancel-in-progress: false
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: true
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: npm
-      - run: npm ci
-      - run: npm run build
-        env:
-          NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL }}
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: out
-
   deploy:
-    needs: build
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    timeout-minutes: 40
     steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Pick the server for this branch
+        id: pick
+        run: |
+          case "$GITHUB_REF_NAME" in
+            revamp/nextjs) echo "host=207.154.201.197" >> "$GITHUB_OUTPUT"; echo "target=website" >> "$GITHUB_OUTPUT" ;;   # production
+            *) echo "::error::No server deploys branch $GITHUB_REF_NAME"; exit 1 ;;
+          esac
+
+      - name: Deploy on the server
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          HOST: ${{ steps.pick.outputs.host }}
+          TARGET: ${{ steps.pick.outputs.target }}
+          MODE: ${{ inputs.mode || 'deploy' }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          {
+            echo "207.154.201.197 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGJFRcBye4/HSSnIqlhICwJ2dTI/TowMAiuGuv9/jyw4"
+            echo "62.171.181.106 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIQ8osq6CdujCjPK1ljcY9p4qLeFfxJlpwULiI/ZRIC5"
+          } > ~/.ssh/known_hosts
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o BatchMode=yes \
+              -o ConnectTimeout=20 -o ServerAliveInterval=30 "deploy@$HOST" "$TARGET $MODE"
