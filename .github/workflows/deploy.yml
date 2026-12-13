@@ -7,7 +7,7 @@ name: Deploy
 
 on:
   push:
-    branches: [revamp/nextjs]
+    branches: [main]
   workflow_dispatch:
     inputs:
       mode:
@@ -32,7 +32,7 @@ jobs:
         id: pick
         run: |
           case "$GITHUB_REF_NAME" in
-            revamp/nextjs) echo "host=207.154.201.197" >> "$GITHUB_OUTPUT"; echo "target=website" >> "$GITHUB_OUTPUT" ;;   # production
+            main) echo "host=207.154.201.197" >> "$GITHUB_OUTPUT"; echo "target=website" >> "$GITHUB_OUTPUT" ;;   # production
             *) echo "::error::No server deploys branch $GITHUB_REF_NAME"; exit 1 ;;
           esac
 
