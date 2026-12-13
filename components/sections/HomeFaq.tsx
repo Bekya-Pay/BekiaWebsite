@@ -4,7 +4,7 @@ import { Arrow } from "@/components/ui/icons";
 import { type Locale, t, ui } from "@/lib/i18n";
 import FaqList from "./FaqList";
 
-export default function HomeFaq({ locale, index }: { locale: Locale; index: number }) {
+export default function HomeFaq({ locale, index }: { locale: Locale; index?: number }) {
   const ar = locale === "ar";
   return (
     <section id="faq" className="scroll-mt-20 mx-auto grid max-w-7xl gap-10 px-4 py-12 md:grid-cols-12 md:px-8 md:py-16">

@@ -26,10 +26,8 @@ const icons = [
 const tile =
   "h-full rounded-3xl border border-line bg-bg shadow-[0_1px_2px_rgb(0_0_0/0.04)] transition duration-500 hover:-translate-y-1 hover:border-ink/15 hover:shadow-[0_16px_40px_-16px_rgb(0_0_0/0.15)]";
 
-const num = (i: number) => String(i + 1).padStart(2, "0");
-
 /** Bento: the main collection service large, the other three as compact icon tiles. */
-export default function HomeServices({ locale, index }: { locale: Locale; index: number }) {
+export default function HomeServices({ locale }: { locale: Locale }) {
   const ar = locale === "ar";
   const [main, ...rest] = services;
   return (
@@ -37,7 +35,6 @@ export default function HomeServices({ locale, index }: { locale: Locale; index:
       <div className="mx-auto max-w-7xl px-4 py-12 md:px-8 md:py-16">
         <div className="flex flex-wrap items-end justify-between gap-x-6">
           <SectionHeader
-            index={index}
             eyebrow={t(ui.nav.ourServices, locale)}
             title={ar ? "حلول متكاملة لإدارة المخلفات" : "End-to-end waste management"}
           />
@@ -49,7 +46,7 @@ export default function HomeServices({ locale, index }: { locale: Locale; index:
           </Link>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-12 md:gap-5">
+        <div className="grid gap-4 md:auto-rows-fr md:grid-cols-12 md:gap-5">
           <Reveal className="md:col-span-7 md:row-span-3">
             <GlowCard className={`${tile} flex flex-col overflow-hidden`}>
               <div className="relative aspect-[16/10] overflow-hidden bg-line md:aspect-auto md:h-80 lg:h-96">
@@ -62,8 +59,7 @@ export default function HomeServices({ locale, index }: { locale: Locale; index:
                 />
               </div>
               <div className="p-8 md:p-10">
-                <p className="font-display text-accent" dir="ltr">{num(0)}</p>
-                <h3 className="mt-2 text-2xl md:text-3xl">{t(main.title, locale)}</h3>
+                <h3 className="text-2xl md:text-3xl">{t(main.title, locale)}</h3>
                 <p className="mt-3 text-lg leading-relaxed text-muted">{t(main.summary, locale)}</p>
                 <Button href={`/${locale}/#packages`} variant="dark" className="mt-8">
                   {ar ? "شوف الباقات" : "See packages"} <Arrow width={16} height={16} />
@@ -75,15 +71,14 @@ export default function HomeServices({ locale, index }: { locale: Locale; index:
           {rest.map((s, i) => {
             const Icon = icons[i];
             return (
-              <Reveal key={s.title.en} delay={0.1 * (i + 1)} className="md:col-span-5">
+              <Reveal key={s.title.en} delay={0.1 * (i + 1)} className="h-full md:col-span-5">
                 <GlowCard className={`${tile} p-6 md:p-8`}>
                   <div className="flex items-start gap-5">
                     <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-accent/15 text-ink">
                       <Icon />
                     </span>
                     <div>
-                      <p className="font-display text-sm text-accent" dir="ltr">{num(i + 1)}</p>
-                      <h3 className="mt-1 text-xl">{t(s.title, locale)}</h3>
+                      <h3 className="text-xl">{t(s.title, locale)}</h3>
                       <p className="mt-2 leading-relaxed text-muted">{t(s.summary, locale)}</p>
                     </div>
                   </div>

@@ -1,35 +1,32 @@
 "use client";
 
 import Reveal from "@/components/ui/Reveal";
-import { getClients, type Client } from "@/lib/api";
-import { fallbackPartners } from "@/lib/fallback";
+import { getClients, pick, type Logo } from "@/lib/api";
+import { fallbackClients } from "@/lib/fallback";
 import { type Locale } from "@/lib/i18n";
 import { asset } from "@/lib/site";
-import { useRemote } from "@/lib/useRemote";
+import { useRemoteOr } from "@/lib/useRemote";
 
 const fade = "[mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]";
 
 /** Two counter-scrolling rows of client logo pills, placed right under the hero. */
 export default function Clients({ locale }: { locale: Locale }) {
   const ar = locale === "ar";
-  const remote = useRemote(getClients);
-  // TEMP: preview with partner logos in dev until the clients API is live. Remove before release.
-  const items =
-    remote && !remote.length && process.env.NODE_ENV === "development" ? (fallbackPartners as Client[]) : remote;
+  const items = useRemoteOr(getClients, fallbackClients);
 
-  // Nothing from the API: leave the section out.
+  // Staff left the section empty: leave it out.
   if (items && !items.length) return null;
 
   // Enough logos to split across both rows; otherwise both rows show everything.
   const half = items ? Math.ceil(items.length / 2) : 0;
-  const rows: Client[][] = !items
+  const rows: Logo[][] = !items
     ? []
     : items.length >= 8
       ? [items.slice(0, half), items.slice(half)]
       : [items, [...items].reverse()];
 
   return (
-    <section id="clients" className="relative isolate scroll-mt-20 overflow-hidden py-12 md:py-16">
+    <section id="clients" className="relative isolate scroll-mt-20 overflow-hidden py-8 md:py-12">
       {/* Glow fades out top and bottom so the section blends into its neighbours. */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,transparent,black_30%,black_85%,transparent)]">
         <div className="absolute left-1/2 top-[58%] h-[30rem] w-[min(72rem,100vw)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/15 blur-[100px]" />
@@ -53,7 +50,7 @@ export default function Clients({ locale }: { locale: Locale }) {
           ? [0, 1].map((r) => (
               <div key={r} className="flex gap-4 px-4">
                 {Array.from({ length: 8 }, (_, i) => (
-                  <div key={i} className="h-16 w-44 shrink-0 animate-pulse rounded-full bg-line md:h-20" />
+                  <div key={i} className="h-20 w-44 shrink-0 animate-pulse rounded-full bg-line md:h-24" />
                 ))}
               </div>
             ))
@@ -77,34 +74,21 @@ export default function Clients({ locale }: { locale: Locale }) {
   );
 }
 
-function ClientPill({ client, locale, hidden }: { client: Client; locale: Locale; hidden: boolean }) {
-  const name = locale === "ar" ? client.name_ar : client.name_en;
-  const body = (
-    <>
-      {/* eslint-disable-next-line @next/next/no-img-element -- remote logos from the API */}
-      <img
-        src={client.logo.startsWith("http") ? client.logo : asset(client.logo)}
-        alt={name}
-        loading="lazy"
-        className="h-8 w-auto max-w-28 object-contain opacity-70 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0 md:h-10"
-      />
-      <span className="whitespace-nowrap text-sm font-medium text-muted transition group-hover:text-ink">{name}</span>
-    </>
-  );
-  const cls = "flex size-full items-center gap-3";
+function ClientPill({ client, locale, hidden }: { client: Logo; locale: Locale; hidden: boolean }) {
+  const name = pick(client, "name", locale);
   return (
     <li
       aria-hidden={hidden || undefined}
       title={name}
-      className="group flex h-16 shrink-0 items-center rounded-full border border-line bg-surface/70 px-6 shadow-sm backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-md md:h-20"
+      className="group flex h-20 shrink-0 items-center rounded-full border border-line bg-surface px-8 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-md md:h-24"
     >
-      {client.link ? (
-        <a href={client.link} target="_blank" rel="noopener noreferrer" tabIndex={hidden ? -1 : undefined} className={cls}>
-          {body}
-        </a>
-      ) : (
-        <div className={cls}>{body}</div>
-      )}
+      {/* eslint-disable-next-line @next/next/no-img-element -- remote logos from the API */}
+      <img
+        src={client.image.startsWith("http") ? client.image : asset(client.image)}
+        alt={name}
+        loading="lazy"
+        className="h-12 w-auto max-w-40 object-contain md:h-14 md:max-w-48"
+      />
     </li>
   );
 }

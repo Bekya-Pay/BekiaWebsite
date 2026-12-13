@@ -13,7 +13,6 @@ import NewsBar from "@/components/sections/NewsBar";
 import News from "@/components/sections/News";
 import Packages from "@/components/sections/Packages";
 import StatsBand from "@/components/sections/StatsBand";
-import Sponsors from "@/components/sections/Sponsors";
 import Testimonials from "@/components/sections/Testimonials";
 import type { Locale } from "@/lib/i18n";
 
@@ -26,26 +25,23 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
       <NewsBar locale={locale} />
       <StatsBand locale={locale} />
       <Clients locale={locale} />
-      <HomeAbout locale={locale} index={1} />
-      <HomeServices locale={locale} index={2} />
-      <Coverage locale={locale} index={3} />
-      <HowItWorks locale={locale} index={4} />
-      <Packages locale={locale} index={5} />
-      <Collected locale={locale} index={6} />
-      <Testimonials locale={locale} index={7} />
-      <HomeImpact locale={locale} index={8} />
+      <HomeAbout locale={locale} />
+      <HomeServices locale={locale} />
+      <Coverage locale={locale} />
+      <HowItWorks locale={locale} />
+      <Packages locale={locale} />
+      <Collected locale={locale} />
+      <Testimonials locale={locale} />
+      <HomeImpact locale={locale} />
       <LogoMarquee
         locale={locale}
-        index={9}
-        source="partners"
-        eyebrow={ar ? "شركاؤنا ورعاتنا" : "Partners & sponsors"}
+       
+        eyebrow={ar ? "شركاؤنا والمستثمرون" : "Partners & investors"}
         title={ar ? "شركاء في رحلة الاستدامة" : "Partners in sustainability"}
-      >
-        <Sponsors locale={locale} />
-      </LogoMarquee>
-      <News locale={locale} index={10} />
-      <HomeFaq locale={locale} index={11} />
-      <AppDownload locale={locale} index={12} />
+      />
+      <News locale={locale} />
+      <HomeFaq locale={locale} />
+      <AppDownload locale={locale} />
     </>
   );
 }

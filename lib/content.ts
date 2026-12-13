@@ -9,6 +9,10 @@ import termsRaw from "@/content/terms.json";
 export const hero = {
   eyebrow: { ar: "إدارة مخلفات ذكية في مصر", en: "Smart waste management in Egypt" },
   title: { ar: "حوّل مخلفاتك\nإلى قيمة", en: "Turn your waste into value" },
+  sub: {
+    ar: "اطلب زيارة من التطبيق، وسلّم مخلفاتك المفصولة، واقبض ثمنها.",
+    en: "Book a pickup in the app, hand over your sorted waste, and get paid for it.",
+  },
   body: {
     ar: "بيكيا باي شركة ناشئة تعتمد على التكنولوجيا لتطوير إدارة المخلفات في مصر. نربط الأفراد والشركات بخدمات إعادة تدوير فعالة، لنقلل مخلفات المكبات ونصنع بيئة أنظف.",
     en: "BekyaPay is a tech-driven startup transforming waste management in Egypt. We connect homes and businesses to efficient recycling services to cut landfill waste and build a cleaner environment.",

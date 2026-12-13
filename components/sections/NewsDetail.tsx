@@ -1,0 +1,93 @@
+"use client";
+
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { useState } from "react";
+import PageHero from "@/components/sections/PageHero";
+import { getNews, pick } from "@/lib/api";
+import { type Locale } from "@/lib/i18n";
+import { useRemote } from "@/lib/useRemote";
+
+/** Full view of one news post, picked by `?id=`. Falls back to a short message when it can't be found. */
+export default function NewsDetail({ locale }: { locale: Locale }) {
+  const ar = locale === "ar";
+  const id = Number(useSearchParams().get("id"));
+  const { items, failed } = useRemote(getNews);
+  const post = items?.find((x) => x.id === id);
+  const back = (
+    <Link href={`/${locale}/#news`} className="font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4">
+      {ar ? "كل الأخبار" : "Back to news"}
+    </Link>
+  );
+
+  if (!items && !failed) {
+    return (
+      <>
+        <PageHero eyebrow={ar ? "الأخبار" : "News"} title="…" />
+        <div className="mx-auto h-72 max-w-3xl animate-pulse rounded-3xl bg-line" />
+      </>
+    );
+  }
+
+  if (!post) {
+    return (
+      <>
+        <PageHero eyebrow={ar ? "الأخبار" : "News"} title={ar ? "الخبر مش موجود" : "News post not found"} />
+        <p className="mx-auto max-w-3xl px-4 py-16 text-lg md:px-8">
+          {ar ? "ممكن يكون الخبر اتشال أو الرابط غلط. " : "It may have been removed, or the link is wrong. "}
+          {back}
+        </p>
+      </>
+    );
+  }
+
+  const date = new Intl.DateTimeFormat(ar ? "ar-EG" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(
+    new Date(post.published_at),
+  );
+  const excerpt = pick(post, "excerpt", locale);
+  const body = pick(post, "description", locale);
+  const photos = [post.image, ...(post.images ?? [])].filter(Boolean);
+
+  return (
+    <>
+      <PageHero eyebrow={date} title={pick(post, "title", locale)} body={excerpt || undefined} />
+      <article className="mx-auto max-w-3xl px-4 py-12 md:px-8 md:py-16">
+        <Gallery photos={photos} ar={ar} />
+        {body && <div className="mt-10 whitespace-pre-line text-lg leading-loose">{body}</div>}
+        <p className="mt-12">{back}</p>
+      </article>
+    </>
+  );
+}
+
+/** Large photo with a thumbnail row to switch between them. A single photo shows no thumbnails. */
+function Gallery({ photos, ar }: { photos: string[]; ar: boolean }) {
+  const [i, setI] = useState(0);
+  const main = photos[Math.min(i, photos.length - 1)];
+  return (
+    <div>
+      {/* eslint-disable-next-line @next/next/no-img-element -- remote image from the API */}
+      <img src={main} alt="" className="aspect-video w-full rounded-3xl bg-line object-cover" />
+      {photos.length > 1 && (
+        <ul className="mt-3 grid grid-cols-4 gap-3 sm:grid-cols-5 md:gap-4">
+          {photos.map((src, n) => (
+            <li key={src + n}>
+              <button
+                type="button"
+                aria-pressed={n === i}
+                aria-label={`${ar ? "صورة" : "Photo"} ${n + 1} / ${photos.length}`}
+                onClick={() => setI(n)}
+                className={`block aspect-square w-full overflow-hidden rounded-2xl border-2 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                  n === i ? "border-accent" : "border-transparent opacity-70 hover:opacity-100"
+                }`}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element -- remote image from the API */}
+                <img src={src} alt="" loading="lazy" className="size-full object-cover" />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}

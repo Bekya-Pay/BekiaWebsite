@@ -4,15 +4,12 @@ import VideoButton from "@/components/ui/VideoButton";
 import { type Locale } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
-export default function AppDownload({ locale, index }: { locale: Locale; index: number }) {
+export default function AppDownload({ locale }: { locale: Locale }) {
   const ar = locale === "ar";
   return (
-    <section id="download" className="scroll-mt-20 px-4 py-12 md:px-8 md:py-16">
+    <section id="download" className="scroll-mt-20 px-4 py-16 md:px-8 md:py-24">
       <div className="mx-auto grid max-w-7xl items-center gap-10 overflow-hidden rounded-[2rem] bg-accent px-6 pt-14 text-accent-ink md:grid-cols-2 md:px-14 md:pt-0">
         <Reveal className="md:py-20">
-          <p className="mb-4 text-sm font-semibold opacity-70">
-            {String(index).padStart(2, "0")} — {ar ? "التطبيق" : "The app"}
-          </p>
           <h2 className="text-4xl leading-tight md:text-6xl">
             {ar ? "حمّل بيكيا باي دلوقتي" : "Download BekyaPay now"}
           </h2>

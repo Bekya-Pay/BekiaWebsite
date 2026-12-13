@@ -13,7 +13,7 @@ import { asset } from "@/lib/site";
 const STEP_MS = 4500;
 
 /** Four steps beside the matching app screen. Steps advance on their own; clicking one picks it. */
-export default function HowItWorks({ locale, index }: { locale: Locale; index: number }) {
+export default function HowItWorks({ locale, index }: { locale: Locale; index?: number }) {
   const ar = locale === "ar";
   const root = useRef<HTMLDivElement>(null);
   const inView = useInView(root, { margin: "-20%" });
@@ -67,7 +67,13 @@ export default function HowItWorks({ locale, index }: { locale: Locale; index: n
             </div>
           </Reveal>
 
-          <ol className="grid gap-3 md:col-span-6">
+          <ol className="relative grid gap-3 md:col-span-6">
+            <span aria-hidden className="absolute bottom-[2.625rem] start-[2.625rem] top-[2.625rem] w-px bg-line md:bottom-[2.875rem] md:start-[2.875rem] md:top-[2.875rem]">
+              <span
+                className="block w-full bg-accent transition-[height] duration-700"
+                style={{ height: `${(active / (steps.length - 1)) * 100}%` }}
+              />
+            </span>
             {steps.map((s, i) => {
               const on = i === active;
               return (
@@ -83,7 +89,7 @@ export default function HowItWorks({ locale, index }: { locale: Locale; index: n
                     >
                       <span
                         className={`grid size-11 shrink-0 place-items-center rounded-full font-display transition ${
-                          on ? "bg-accent text-accent-ink" : "bg-accent/15 text-ink"
+                          on ? "bg-accent text-accent-ink" : i < active ? "bg-accent text-accent-ink" : "border border-line bg-surface text-ink"
                         }`}
                         dir="ltr"
                       >

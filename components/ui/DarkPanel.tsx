@@ -11,8 +11,8 @@ export const darkTile =
 /** Premium dark section: a rounded panel floating on the light page, with grain and a corner haze. */
 export default function DarkPanel({ id, children }: { id?: string; children: ReactNode }) {
   return (
-    <section id={id} className="scroll-mt-20 px-3 pb-12 md:px-10 md:pb-16">
-      <div className="relative isolate overflow-hidden rounded-[2rem] bg-dark py-12 text-white md:rounded-[2.5rem] md:py-16">
+    <section id={id} className="scroll-mt-20 px-3 pb-16 md:px-10 md:pb-24">
+      <div className="relative isolate overflow-hidden rounded-[2rem] bg-dark py-12 text-white md:rounded-[2.5rem] md:py-20">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 opacity-[0.06]" style={{ backgroundImage: grain }} />
         <div aria-hidden className="absolute -top-24 end-[8%] -z-10 size-[32rem] rounded-full bg-accent/10 blur-[140px]" />
         <div className="mx-auto max-w-7xl px-4 md:px-8">{children}</div>

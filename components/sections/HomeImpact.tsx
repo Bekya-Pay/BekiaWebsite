@@ -3,7 +3,7 @@ import SectionHeader from "@/components/ui/SectionHeader";
 import { stats, sustainability as s } from "@/lib/content";
 import { type Locale, t, ui } from "@/lib/i18n";
 
-export default function HomeImpact({ locale, index }: { locale: Locale; index: number }) {
+export default function HomeImpact({ locale, index }: { locale: Locale; index?: number }) {
   const ar = locale === "ar";
   return (
     <section id="impact" className="scroll-mt-20 bg-dark text-white">
