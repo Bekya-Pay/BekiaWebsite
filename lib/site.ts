@@ -9,8 +9,8 @@ export const site = {
   url: "https://bekyapay.com",
   email: "info@bekyapay.com",
   phone: "+201229427013",
-  phoneLabel: "+20 122 942 7013",
-  whatsapp: "https://wa.me/201229427013",
+  phoneLabel: "+20 103 090 9314",
+  whatsapp: "https://wa.me/201030909314",
   address: {
     ar: "398 برج الفنار، ش أبو قير الرئيسي، مصطفى كامل، سيدي جابر، الإسكندرية",
     en: "398 El Fanar Tower, Abu Qir Main Street, Mostafa Kamel, Sidi Gaber, Alexandria",
