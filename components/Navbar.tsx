@@ -4,7 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Close, Globe, Menu } from "@/components/ui/icons";
+import { Close, Menu } from "@/components/ui/icons";
+import LangSwitch from "@/components/ui/LangSwitch";
 import { type Locale, t, ui } from "@/lib/i18n";
 import { type HeaderChild, headerLinks } from "@/lib/site";
 
@@ -61,14 +62,6 @@ export default function Navbar({ locale }: { locale: Locale }) {
     history.replaceState(null, "", id === "home" ? `/${locale}/` : `#${id}`);
   };
 
-  const other: Locale = locale === "ar" ? "en" : "ar";
-  const switchHref = pathname.replace(new RegExp(`^/${locale}`), `/${other}`);
-  const rememberLocale = () => {
-    try {
-      localStorage.setItem("lang", other);
-    } catch {}
-  };
-
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,border-color] duration-300 ${
@@ -109,16 +102,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
         </ul>
 
         <div className="flex items-center gap-3">
-          <Link
-            href={switchHref}
-            onClick={rememberLocale}
-            className="rounded-full border border-white/30 bg-white/15 px-4 py-2 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.35),0_4px_16px_rgb(0_0_0/0.2)] backdrop-blur-xl backdrop-saturate-150 transition hover:border-accent hover:bg-white/25 hover:text-accent"
-            hrefLang={other}
-            title={t(ui.language, locale)}
-          >
-            <Globe width={16} height={16} className="me-1.5 inline-block align-[-3px]" />
-            {t(ui.langSwitch, locale)}
-          </Link>
+          <LangSwitch locale={locale} />
           <button
             className="rounded-full p-2 xl:hidden"
             onClick={() => setOpen((v) => !v)}

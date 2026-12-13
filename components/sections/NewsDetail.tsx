@@ -1,26 +1,29 @@
 "use client";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import PageHero from "@/components/sections/PageHero";
-import { getNews, pick } from "@/lib/api";
+import { getNewsPost, pick } from "@/lib/api";
 import { type Locale } from "@/lib/i18n";
-import { useRemote } from "@/lib/useRemote";
+import { useRemoteOne } from "@/lib/useRemote";
 
-/** Full view of one news post, picked by `?id=`. Falls back to a short message when it can't be found. */
-export default function NewsDetail({ locale }: { locale: Locale }) {
+/**
+ * Full view of one news post. The id comes from `?id=` because the site is a static export, and
+ * the post is fetched on its own from `/website/news/:id` — so any post opens, not just the few
+ * the home page lists, and the body and gallery are only downloaded for the post being read.
+ */
+export default function NewsDetail({ locale, id }: { locale: Locale; id: number }) {
   const ar = locale === "ar";
-  const id = Number(useSearchParams().get("id"));
-  const { items, failed } = useRemote(getNews);
-  const post = items?.find((x) => x.id === id);
+  const load = useCallback(() => getNewsPost(id), [id]);
+  const { item: post, failed } = useRemoteOne(load);
+
   const back = (
-    <Link href={`/${locale}/#news`} className="font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4">
+    <Link href={`/${locale}/news/`} className="font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4">
       {ar ? "كل الأخبار" : "Back to news"}
     </Link>
   );
 
-  if (!items && !failed) {
+  if (!post && !failed) {
     return (
       <>
         <PageHero eyebrow={ar ? "الأخبار" : "News"} title="…" />

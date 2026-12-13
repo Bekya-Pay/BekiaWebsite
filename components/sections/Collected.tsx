@@ -37,13 +37,13 @@ function Bin({ color, open, reduce }: { color: string; open: boolean; reduce: bo
 /** What we collect, managed from the dashboard. Falls back to the static sorting bins if the API fails. */
 export default function Collected({ locale, index }: { locale: Locale; index?: number }) {
   const ar = locale === "ar";
-  const { items, failed } = useRemote(getCollect);
+  const { items, failed, ref } = useRemote(getCollect);
 
   // Staff left the section empty: leave it out.
   if (items && !items.length && !failed) return null;
 
   return (
-    <section id="collected" className="scroll-mt-20 mx-auto max-w-7xl px-4 py-12 md:px-8 md:py-16">
+    <section ref={ref} id="collected" className="scroll-mt-20 mx-auto max-w-7xl px-4 py-12 md:px-8 md:py-16">
       <SectionHeader
         index={index}
         eyebrow={ar ? "ماذا نجمع" : "What we collect"}

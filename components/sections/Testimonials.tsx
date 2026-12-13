@@ -10,13 +10,13 @@ import { useRemote } from "@/lib/useRemote";
 /** Up to three client quotes from the dashboard, each in the same card. Left out when there are none. */
 export default function Testimonials({ locale, index }: { locale: Locale; index?: number }) {
   const ar = locale === "ar";
-  const { items } = useRemote(getFeedback);
+  const { items, ref } = useRemote(getFeedback);
 
   // Staff left the section empty, or the request failed: leave it out.
   if (items && !items.length) return null;
 
   return (
-    <section id="testimonials" className="scroll-mt-20 mx-auto max-w-7xl px-4 py-12 md:px-8 md:py-16">
+    <section ref={ref} id="testimonials" className="scroll-mt-20 mx-auto max-w-7xl px-4 py-12 md:px-8 md:py-16">
       <SectionHeader
         index={index}
         eyebrow={ar ? "آراء عملائنا" : "Testimonials"}

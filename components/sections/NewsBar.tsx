@@ -8,7 +8,7 @@ import { useRemote } from "@/lib/useRemote";
 /** Slim announcement strip under the hero. One featured item stays still; several scroll and pause on hover. */
 export default function NewsBar({ locale }: { locale: Locale }) {
   const ar = locale === "ar";
-  const { items } = useRemote(getNews);
+  const { items } = useRemote(getNews, { eager: true });
   const featured = items?.filter((x) => x.is_featured) ?? [];
   if (!featured.length) return null;
 

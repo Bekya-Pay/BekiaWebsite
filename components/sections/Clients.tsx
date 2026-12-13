@@ -12,7 +12,7 @@ const fade = "[mask-image:linear-gradient(to_right,transparent,black_10%,black_9
 /** Two counter-scrolling rows of client logo pills, placed right under the hero. */
 export default function Clients({ locale }: { locale: Locale }) {
   const ar = locale === "ar";
-  const items = useRemoteOr(getClients, fallbackClients);
+  const { items, ref } = useRemoteOr(getClients, fallbackClients);
 
   // Staff left the section empty: leave it out.
   if (items && !items.length) return null;
@@ -26,7 +26,7 @@ export default function Clients({ locale }: { locale: Locale }) {
       : [items, [...items].reverse()];
 
   return (
-    <section id="clients" className="relative isolate scroll-mt-20 overflow-hidden py-8 md:py-12">
+    <section ref={ref} id="clients" className="relative isolate scroll-mt-20 overflow-hidden py-8 md:py-12">
       {/* Glow fades out top and bottom so the section blends into its neighbours. */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,transparent,black_30%,black_85%,transparent)]">
         <div className="absolute left-1/2 top-[58%] h-[30rem] w-[min(72rem,100vw)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/15 blur-[100px]" />

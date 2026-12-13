@@ -20,12 +20,12 @@ export default function LogoMarquee({
   /** Extra content under the strip. */
   children?: React.ReactNode;
 }) {
-  const items = useRemoteOr(getPartners, fallbackPartners);
+  const { items, ref } = useRemoteOr(getPartners, fallbackPartners);
 
   // Staff left the section empty: leave it out.
   if (items && !items.length) return null;
   return (
-    <section id="partners" className="scroll-mt-20 overflow-hidden py-12 md:py-16">
+    <section ref={ref} id="partners" className="scroll-mt-20 overflow-hidden py-12 md:py-16">
       <div className="mx-auto max-w-7xl px-4 md:px-8">
         <SectionHeader eyebrow={eyebrow} title={title} />
       </div>

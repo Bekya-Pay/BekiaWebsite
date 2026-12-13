@@ -13,11 +13,17 @@ Everything the backend team needs to wire the website to BekiaBack: the endpoint
 The site is a static export. There is **no server rendering**, so the HTML is built once and the browser fetches content every time a page opens.
 
 ```
-Browser ──GET {NEXT_PUBLIC_API_URL}/website/content──▶ BekiaBack
-        ◀──────────── one JSON response ──────────────
+Browser ──GET {NEXT_PUBLIC_API_URL}/website/clients ──▶ BekiaBack
+         ──GET .../website/news?limit=9&offset=0   ──▶
+         ──GET .../website/news/12                 ──▶
+        ◀────────── one JSON array (or post) ───────────
 ```
 
-- **One request per page load** serves every section. The result is shared by all sections (`lib/api.ts` `getContent`) and retried after a failure.
+- **One request per section, made only when that section is about to be shown.** `lib/useRemote.ts`
+  watches the section's own element and starts the request 400 px before it reaches the screen, so a
+  visitor who never scrolls past the hero downloads nothing but the hero. Two sections reading the
+  same list (the news bar and the news cards) still share a single request (`lib/api.ts` `once`).
+- A failed request is **retried** on the next render rather than cached as an error.
 - Changes made in the dashboard show up for visitors **without redeploying the site**.
 - There is **no authentication**. The endpoint is public, read-only `GET`.
 - The base URL is baked in at **build time** (`NEXT_PUBLIC_API_URL`). Changing it needs a rebuild.
@@ -63,7 +69,21 @@ Lower `max-age` means dashboard edits appear faster; higher means less load.
 
 ---
 
-## 2. The endpoint
+## 2. The endpoints
+
+| Endpoint | What it returns |
+|---|---|
+| `GET /website/<section>` | **what the site uses.** One section as a JSON array: `clients`, `partners`, `collect`, `feedback`, `news` |
+| `GET /website/news/:id` | one post with `description_*` and `images` |
+| `GET /website/content` | all five sections in one object — still served, kept for anything else that reads it. The site no longer calls it |
+
+`GET /website/news` accepts `?limit=` (1–100) and `?offset=` and answers with that page, newest
+first; fewer items than `limit` means the end of the list. Neither parameter sends the whole section.
+An unknown section name is a `404`, not an empty array.
+
+**A news item in a list is smaller than a post.** `GET /website/news` and `content.news[]` leave out
+`description_ar`, `description_en` and `images` — a card never shows them, and they are the heaviest
+columns. Only `GET /website/news/:id` sends them.
 
 ### `GET /website/content`
 
@@ -283,7 +303,15 @@ News drives **three** places from the same list.
 - Detail page with an unknown or removed `id`: shows "News post not found" with a link back.
 - Detail page while loading: a gray placeholder.
 
-**Important:** the detail page finds the post by looking up `id` in the **same** `news` array from `/website/content`. So every post that can be linked must be in that array. Today only 3 are linked (the home cards), so this works. If the home page ever links to older posts (an archive page), see section 7.
+**The detail page fetches its own post** from `GET /website/news/:id`, so any post opens by link, not
+just the ones the home page lists, and a visitor only downloads the body and gallery of the post they
+are reading. Until 2026-12-13 it searched the home page's list instead, so only the newest 3 posts
+could open and every other link read "News post not found".
+
+**The archive** at `/<locale>/news/` lists every post, 9 per request through `?limit=` / `?offset=`.
+`/<locale>/news/?id=` is one post. The id has to travel in the query because the site is a static
+export, so anything that rewrites the URL must carry the query across — the language switch does
+(`components/ui/LangSwitch.tsx`).
 
 **Image: cover and gallery photos** (all news photos use **16:9**)
 
@@ -365,7 +393,9 @@ Included so designers know the sizes when they replace artwork. Not editable fro
 
 ## 6. Implementation checklist for the backend
 
-- [ ] `GET /website/content` returns `200` JSON with all five keys: `clients`, `partners`, `collect`, `feedback`, `news`.
+- [ ] `GET /website/<section>` returns `200` and a JSON **array** for each of `clients`, `partners`, `collect`, `feedback`, `news`; an unknown name is `404`.
+- [ ] `GET /website/news?limit=9&offset=0` pages, newest first, and `GET /website/news/:id` adds `description_*` and `images`.
+- [ ] `GET /website/content` still returns `200` JSON with all five keys: `clients`, `partners`, `collect`, `feedback`, `news`.
 - [ ] Hidden or disabled items are excluded; items are sorted by the dashboard's order (news: `published_at` descending).
 - [ ] Every image field is an absolute HTTPS URL on a host that allows the website origin.
 - [ ] CORS allows the production, staging and `http://localhost:3000` origins for `GET`.
@@ -381,23 +411,37 @@ Included so designers know the sizes when they replace artwork. Not editable fro
 ### Quick tests
 
 ```bash
-# status, JSON and CORS in one shot
-curl -s -D - -o /dev/null -H "Origin: http://localhost:3000" https://api.bekyapay.com/website/content | head -20
+API=https://api.bekyapay.com
+
+# status, JSON and CORS in one shot — the site's own origin must be allowed
+curl -s -D - -o /dev/null -H "Origin: https://bekyapay.com" "$API/website/clients" | head -20
 
 # each section's item count
-curl -s https://api.bekyapay.com/website/content | jq '{clients: (.clients|length), partners: (.partners|length), collect: (.collect|length), feedback: (.feedback|length), news: (.news|length)}'
+for s in clients partners collect feedback news; do echo -n "$s: "; curl -s "$API/website/$s" | jq 'length'; done
+
+# a news list must not carry the body or gallery (should print nothing)
+curl -s "$API/website/news" | jq '.[] | select(has("description_ar") or has("images"))'
+
+# one post must carry them
+curl -s "$API/website/news/1" | jq '{id, has_body: (.description_ar != null or .description_en != null), photos: (.images|length)}'
+
+# paging: 2 items, then the next 2, with no overlap
+curl -s "$API/website/news?limit=2&offset=0" | jq '[.[].id]'
+curl -s "$API/website/news?limit=2&offset=2" | jq '[.[].id]'
 
 # bad collect kinds (should print nothing)
-curl -s https://api.bekyapay.com/website/content | jq '.collect[] | select(.kind != "waste" and .kind != "scrap")'
+curl -s "$API/website/collect" | jq '.[] | select(.kind != "waste" and .kind != "scrap")'
 ```
 
-In the browser: open DevTools, Network tab, filter `content`, and check the response and CORS headers. If a section is missing, the Console shows the error from `lib/api.ts`.
+In the browser: open DevTools, Network tab, filter `website`, and watch the per-section requests
+appear as you scroll. If a section is missing, the Console shows the error from `lib/api.ts`.
 
 ---
 
 ## 7. Known gaps and recommended next steps
 
-1. **Detail page depends on the list.** News bodies and extra photos are sent inside the list response, which grows with every post. Recommended: add `GET /website/news/:id` for the full post and keep the list light (`id`, titles, excerpts, cover image, date, featured). Then the home page can safely link to older posts and an archive page. Not implemented in the site yet.
+1. ~~**Detail page depends on the list.**~~ **Done (2026-12-13).** `GET /website/news/:id` serves the
+   full post, the list endpoints send the light shape, and the site has an archive page.
 2. **Responsive images.** The API sends one URL per image. Supporting `?w=` variants (or `image_sm` and `image_lg` fields) would let phones download smaller files.
 3. **Editable stats, hero and FAQ.** Currently static (section 3.6). Candidate fields: `stats: [{ id, value, label_ar, label_en }]` for the numbers band.
 4. **Hero phone image.** Replace the landscape file with a true portrait crop (section 5.2).
@@ -411,14 +455,18 @@ In the browser: open DevTools, Network tab, filter `content`, and check the resp
 | Concern | File |
 |---|---|
 | API client, types, mock data | `lib/api.ts` |
-| Fetch hook (loading, failed, empty states) | `lib/useRemote.ts` |
+| Fetch hook (lazy per section, loading, failed, empty states) | `lib/useRemote.ts` |
 | Static fallbacks for clients and partners | `lib/fallback.ts` |
 | Clients | `components/sections/Clients.tsx` |
 | Partners / investors | `components/sections/LogoMarquee.tsx` |
 | What we collect (and the static bins fallback) | `components/sections/Collected.tsx` |
 | Testimonials | `components/sections/Testimonials.tsx`, `components/ui/TestimonialCard.tsx` |
 | News bar | `components/sections/NewsBar.tsx` |
-| News section | `components/sections/News.tsx` |
-| News detail page | `app/[locale]/news/page.tsx`, `components/sections/NewsDetail.tsx` |
+| News section (home, newest 3) | `components/sections/News.tsx` |
+| News card, shared by the home section and the archive | `components/ui/NewsCard.tsx` |
+| News page: archive or one post, by `?id=` | `app/[locale]/news/page.tsx`, `components/sections/NewsRoute.tsx` |
+| News archive (paged) | `components/sections/NewsArchive.tsx` |
+| News detail | `components/sections/NewsDetail.tsx` |
+| Language switch (keeps the query string) | `components/ui/LangSwitch.tsx` |
 | Page order | `app/[locale]/page.tsx` |
 | Build config | `next.config.ts`, `.github/workflows/*.yml` |

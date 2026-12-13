@@ -1,7 +1,12 @@
 /**
- * Public BekiaBack endpoint for the website's staff-managed sections.
+ * Public BekiaBack endpoints for the website's staff-managed sections.
  * Called from the browser — the site is a static export, so there is no server to fetch on.
  * Items arrive already filtered to visible ones and sorted in display order.
+ *
+ * One endpoint per section (`GET /website/clients`, `/website/news`, ...), each fetched the first
+ * time its section is about to be shown, so a visitor who never scrolls that far never downloads
+ * it. `GET /website/news` leaves out the post body and gallery; `GET /website/news/:id` has them.
+ * The old all-in-one `GET /website/content` still exists on the API but the site no longer calls it.
  */
 
 import type { Locale } from "./i18n";
@@ -51,13 +56,8 @@ export type News = {
   is_featured: boolean;
 };
 
-export type WebsiteContent = {
-  clients: Logo[];
-  partners: Logo[];
-  collect: CollectItem[];
-  feedback: Feedback[];
-  news: News[];
-};
+/** A news item in a list: the same shape without `description_*` and `images`. */
+export type NewsCard = Omit<News, "description_ar" | "description_en" | "images">;
 
 /**
  * Either half of an `_ar`/`_en` pair can be null; show the current language and fall back to the other.
@@ -70,28 +70,35 @@ export function pick<F extends string>(item: { [K in `${F}_${Locale}`]?: string 
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "");
 
-async function loadContent(): Promise<WebsiteContent> {
+async function loadJson<T>(path: string): Promise<T> {
   if (!API_URL) throw new Error("NEXT_PUBLIC_API_URL is not set");
-  const res = await fetch(`${API_URL}/website/content`, { headers: { Accept: "application/json" } });
-  if (!res.ok) throw new Error(`/website/content responded ${res.status}`);
-  const body = await res.json();
-  return {
-    clients: body?.clients ?? [],
-    partners: body?.partners ?? [],
-    collect: body?.collect ?? [],
-    feedback: body?.feedback ?? [],
-    news: body?.news ?? [],
-  };
+  const res = await fetch(`${API_URL}${path}`, { headers: { Accept: "application/json" } });
+  if (!res.ok) throw new Error(`${path} responded ${res.status}`);
+  return res.json();
 }
 
-// Every section reads the same response; share one request per page load and retry after a failure.
-let content: Promise<WebsiteContent> | undefined;
-const getContent = () => (content ??= loadContent().catch((e) => ((content = undefined), Promise.reject(e))));
+/**
+ * Starts `load` at most once and hands every later caller the same promise, so two sections reading
+ * the same list make one request. A rejected promise is dropped, so the next render retries instead
+ * of being stuck with the error.
+ */
+function once<T>(load: () => Promise<T>): () => Promise<T> {
+  let pending: Promise<T> | undefined;
+  return () => (pending ??= load().catch((e) => ((pending = undefined), Promise.reject(e))));
+}
 
-export const getClients = () => getContent().then((c) => c.clients);
-export const getPartners = () => getContent().then((c) => c.partners);
+/** The API always sends an array for a section; anything else is treated as "nothing to show". */
+const asList = <T,>(body: unknown): T[] => (Array.isArray(body) ? (body as T[]) : []);
+
+/** One section's list, fetched once per page load. */
+const section = <T,>(name: string) => once(() => loadJson<unknown>(`/website/${name}`).then(asList<T>));
+
+export const getClients = section<Logo>("clients");
+export const getPartners = section<Logo>("partners");
+
+const fetchCollect = section<CollectItem>("collect");
 export const getCollect = () =>
-  process.env.NEXT_PUBLIC_MOCK_COLLECT === "1" ? Promise.resolve(mockCollect) : getContent().then((c) => c.collect);
+  process.env.NEXT_PUBLIC_MOCK_COLLECT === "1" ? Promise.resolve(mockCollect) : fetchCollect();
 
 /** Dev preview only: set NEXT_PUBLIC_MOCK_COLLECT=1 to see the collected-items section without the API. */
 const emoji = (e: string) =>
@@ -112,8 +119,9 @@ const mockCollect: CollectItem[] = [
   ["💻", "كمبيوتر", "Computer", "scrap"],
   ["🚲", "عجلة", "Bicycle", "scrap"],
 ].map(([e, ar, en, kind], i) => ({ id: -i - 1, name_ar: ar, name_en: en, image: emoji(e), kind: kind as CollectItem["kind"] }));
+const fetchFeedback = section<Feedback>("feedback");
 export const getFeedback = () =>
-  process.env.NEXT_PUBLIC_MOCK_FEEDBACK === "1" ? Promise.resolve(mockFeedback) : getContent().then((c) => c.feedback);
+  process.env.NEXT_PUBLIC_MOCK_FEEDBACK === "1" ? Promise.resolve(mockFeedback) : fetchFeedback();
 
 /** Dev preview only: set NEXT_PUBLIC_MOCK_FEEDBACK=1 to see the testimonial cards without the API. */
 const mockFeedback: Feedback[] = [
@@ -142,8 +150,26 @@ const mockFeedback: Feedback[] = [
     image: null,
   },
 ];
+const fetchNews = section<NewsCard>("news");
+
+/** Every post, newest first — shared by the announcement bar and the home page's news section. */
 export const getNews = () =>
-  process.env.NEXT_PUBLIC_MOCK_NEWS === "1" ? Promise.resolve(mockNews) : getContent().then((c) => c.news);
+  process.env.NEXT_PUBLIC_MOCK_NEWS === "1" ? Promise.resolve(mockNews as NewsCard[]) : fetchNews();
+
+/** One page of posts for the archive, newest first. Fewer than `limit` back means the end. */
+export const getNewsPage = (limit: number, offset: number): Promise<NewsCard[]> =>
+  process.env.NEXT_PUBLIC_MOCK_NEWS === "1"
+    ? Promise.resolve((mockNews as NewsCard[]).slice(offset, offset + limit))
+    : loadJson<unknown>(`/website/news?limit=${limit}&offset=${offset}`).then(asList<NewsCard>);
+
+/** One post with its body and gallery. Rejects when the id is unknown (the API answers 404). */
+export function getNewsPost(id: number): Promise<News> {
+  if (process.env.NEXT_PUBLIC_MOCK_NEWS === "1") {
+    const post = mockNews.find((x) => x.id === id);
+    return post ? Promise.resolve(post) : Promise.reject(new Error("News post not found"));
+  }
+  return loadJson<News>(`/website/news/${id}`);
+}
 
 /** Dev preview only: set NEXT_PUBLIC_MOCK_NEWS=1 to see the news bar and news cards without the API. */
 const mockNews: News[] = [
