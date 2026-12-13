@@ -7,8 +7,8 @@ import { site } from "@/lib/site";
 export default function Hero({ locale }: { locale: Locale }) {
   // Art direction: a portrait crop for phones, the wide image from md up.
   const common = { alt: "", fill: true, priority: true, sizes: "100vw" };
-  const { props: { src: mobile } } = getImageProps({ ...common, src: `/images/Hero-${locale}-mobile.jpg` });
-  const { props: desktop } = getImageProps({ ...common, src: `/images/Hero-${locale}.jpg` });
+  const { props: { src: mobile } } = getImageProps({ ...common, src: `/images/Hero-${locale}-mobile.webp` });
+  const { props: desktop } = getImageProps({ ...common, src: `/images/Hero-${locale}.webp` });
   return (
     <section id="home" className="relative isolate flex min-h-[85dvh] flex-col justify-end overflow-hidden bg-bg text-ink">
       <picture>

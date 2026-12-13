@@ -91,7 +91,7 @@ export default function Coverage({ locale, index }: { locale: Locale; index?: nu
         <Reveal className="relative mx-auto w-full max-w-[600px]">
           <MapView box={mapViewBox} hover={hover} setHover={setHover} tip={!!hovered && !inDelta(hovered)} ar={ar} label={ar ? "خريطة مصر" : "Map of Egypt"} />
           {/* Zoomed Delta inset, over the empty Western Desert. */}
-          <div className="mt-4 w-full rounded-2xl md:absolute md:bottom-0 md:left-0 md:mt-0 md:w-[58%] border border-line bg-surface/95 p-2 shadow-lg backdrop-blur">
+          <div className="mt-4 w-full rounded-2xl md:absolute md:bottom-0 md:start-0 md:mt-0 md:w-[58%] border border-line bg-surface/95 p-2 shadow-lg backdrop-blur">
             <p className="px-2 pt-1 text-xs font-medium text-muted">{ar ? "الدلتا والقناة" : "Delta & Canal"}</p>
             <MapView box={DELTA_BOX} zoom={3.6} hover={hover} setHover={setHover} tip={!!hovered && inDelta(hovered)} ar={ar} label={ar ? "خريطة الدلتا" : "Delta map"} />
           </div>

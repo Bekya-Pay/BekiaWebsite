@@ -133,7 +133,7 @@ export const collected: { key: "plastic" | "paper" | "metal" | "bulky"; name: L;
   },
 ];
 
-export const sponsors = ["/images/Sponser 1.png", "/images/New Sponser 1.png", "/images/New Sponser 2.jpg", "/images/New Sponser 3.png"];
+export const sponsors = ["/images/Sponser 1.png", "/images/New Sponser 1.png", "/images/New Sponser 2.webp", "/images/New Sponser 3.png"];
 
 /* ---------- Services ---------- */
 
@@ -145,7 +145,7 @@ export const services: { title: L; summary: L; body: L; images: string[] }[] = [
       ar: "تقدم بيكيا باي حلاً مبتكرًا لجمع المخلفات الصلبة غير الخطرة من المؤسسات والمنازل، مما يوفر دخلًا إضافيًا في شكل نقدي أو سلع غذائية. يشجع هذا النموذج إدارة المخلفات المسؤولة مع منح الأسر مصدر دخل إضافي. وبالنسبة للشركات، بما في ذلك المطاعم والمتاجر الكبرى والمدارس، تساهم خدماتنا في بيئات أنظف مع تعزيز الممارسات المستدامة.",
       en: "Bekyapay provides an innovative solution for collecting non-hazardous solid waste from institutions and homes, offering a passive income in the form of cash or food commodities. This model encourages responsible waste management while giving households an extra income stream. For businesses, including restaurants, hypermarkets, and schools, our services contribute to cleaner environments while promoting sustainable practices.",
     },
-    images: ["/images/service_waste1.jpg", "/images/service_waste2.jpg"],
+    images: ["/images/service_waste1.jpg", "/images/service_waste2.webp"],
   },
   {
     title: { ar: "رفع الوعي حول فصل المخلفات", en: "Raising Awareness About Waste Separation" },
@@ -163,7 +163,7 @@ export const services: { title: L; summary: L; body: L; images: string[] }[] = [
       ar: "ندعم إعادة استخدام الأجهزة الإلكترونية للحد من المخلفات الإلكترونية وتأثيرها البيئي. يمكن إصلاح العديد من الأجهزة المهملة أو إعادة استخدامها، مما يطيل عمرها ويقلل الحاجة إلى إنتاج جديد، ويقلل التخلص من المواد الخطرة مثل الرصاص والزئبق.",
       en: "We advocate for the reuse of electronic devices to reduce e-waste and its environmental impact. Many discarded electronics can be repaired or repurposed, extending their lifespan, reducing the need for new production, and minimizing the disposal of hazardous materials like lead and mercury.",
     },
-    images: ["/images/service_elec1.jpg", "/images/service_elec2.jpg"],
+    images: ["/images/service_elec1.webp", "/images/service_elec2.webp"],
   },
   {
     title: { ar: "إعادة استخدام الأثاث", en: "Furniture Reuse" },

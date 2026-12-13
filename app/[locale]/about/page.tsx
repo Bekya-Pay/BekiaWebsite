@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import PageHero from "@/components/sections/PageHero";
 import Reveal from "@/components/ui/Reveal";
@@ -9,7 +10,7 @@ type Props = { params: Promise<{ locale: Locale }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  return { title: t(ui.nav.about, locale) };
+  return pageMetadata(locale, "/about/", t(ui.nav.about, locale));
 }
 
 export default async function AboutPage({ params }: Props) {
@@ -32,7 +33,7 @@ export default async function AboutPage({ params }: Props) {
         </div>
       </section>
       <section className="relative isolate overflow-hidden bg-dark text-white">
-        <Image src="/images/Home2.jpg" alt="" fill sizes="100vw" className="-z-10 object-cover opacity-30" />
+        <Image src="/images/Home2.webp" alt="" fill sizes="100vw" className="-z-10 object-cover opacity-30" />
         <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-10 px-4 py-20 md:grid-cols-4 md:px-8 md:py-28">
           {heroStats.map((s) => (
             <Reveal key={s.value}>

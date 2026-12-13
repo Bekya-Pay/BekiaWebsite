@@ -59,6 +59,20 @@ h1, h2, h3 {
   color: var(--accent-ink);
 }
 
+/* Visible keyboard focus everywhere; mouse clicks don't show it. */
+:focus-visible {
+  /* Two-tone ring: dark line + yellow halo stays visible on light, dark and yellow backgrounds. */
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--accent);
+}
+
+/* Marquees pause when someone hovers or tabs into them, so links can be read and clicked. */
+.animate-marquee:hover, .animate-marquee-rtl:hover, .animate-marquee-slow:hover, .animate-marquee-rtl-slow:hover,
+.animate-marquee:focus-within, .animate-marquee-rtl:focus-within, .animate-marquee-slow:focus-within, .animate-marquee-rtl-slow:focus-within {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .animate-marquee, .animate-marquee-rtl, .animate-marquee-slow, .animate-marquee-rtl-slow { animation: none; }

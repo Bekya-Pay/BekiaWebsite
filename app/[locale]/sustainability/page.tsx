@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import PageHero from "@/components/sections/PageHero";
 import Reveal from "@/components/ui/Reveal";
 import { sustainability as s } from "@/lib/content";
@@ -8,7 +9,7 @@ type Props = { params: Promise<{ locale: Locale }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  return { title: t(ui.nav.sustainability, locale) };
+  return pageMetadata(locale, "/sustainability/", t(ui.nav.sustainability, locale));
 }
 
 export default async function SustainabilityPage({ params }: Props) {

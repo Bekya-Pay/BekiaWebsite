@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import PageHero from "@/components/sections/PageHero";
 import Reveal from "@/components/ui/Reveal";
@@ -10,7 +11,7 @@ type Props = { params: Promise<{ locale: Locale }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  return { title: t(ui.nav.events, locale) };
+  return pageMetadata(locale, "/events/", t(ui.nav.events, locale));
 }
 
 export default async function EventsPage({ params }: Props) {

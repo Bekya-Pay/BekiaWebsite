@@ -6,7 +6,6 @@ import Hero from "@/components/sections/Hero";
 import HomeAbout from "@/components/sections/HomeAbout";
 import HomeFaq from "@/components/sections/HomeFaq";
 import HomeImpact from "@/components/sections/HomeImpact";
-import HowItWorks from "@/components/sections/HowItWorks";
 import HomeServices from "@/components/sections/HomeServices";
 import LogoMarquee from "@/components/sections/LogoMarquee";
 import NewsBar from "@/components/sections/NewsBar";
@@ -14,7 +13,16 @@ import News from "@/components/sections/News";
 import Packages from "@/components/sections/Packages";
 import StatsBand from "@/components/sections/StatsBand";
 import Testimonials from "@/components/sections/Testimonials";
+import type { Metadata } from "next";
 import type { Locale } from "@/lib/i18n";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return {
+    alternates: { canonical: `/${locale}/`, languages: { ar: "/ar/", en: "/en/", "x-default": "/ar/" } },
+    openGraph: { url: `/${locale}/` },
+  };
+}
 
 export default async function Home({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
@@ -28,7 +36,6 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
       <HomeAbout locale={locale} />
       <HomeServices locale={locale} />
       <Coverage locale={locale} />
-      <HowItWorks locale={locale} />
       <Packages locale={locale} />
       <Collected locale={locale} />
       <Testimonials locale={locale} />

@@ -22,9 +22,9 @@ const legacyPartners: [string, string][] = [
   ["/images/New Partner 2.png", "صيدلية الدواء"],
   ["/images/New Partner 3.jpg", "صيدلية محفوظ"],
   ["/images/New Partner 5.png", "Taymour English School"],
-  ["/images/New Partner 6.png", "IGCSE"],
-  ["/images/New Partner 7.png", "ALS"],
-  ["/images/New Partner 8.png", "ASA"],
+  ["/images/New Partner 6.webp", "IGCSE"],
+  ["/images/New Partner 7.webp", "ALS"],
+  ["/images/New Partner 8.webp", "ASA"],
 ];
 
 export const fallbackClients: Logo[] = legacyPartners.map(([image, name], i) => ({

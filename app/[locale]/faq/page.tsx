@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import FaqList from "@/components/sections/FaqList";
 import PageHero from "@/components/sections/PageHero";
 import { type Locale, t, ui } from "@/lib/i18n";
@@ -7,7 +8,7 @@ type Props = { params: Promise<{ locale: Locale }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  return { title: t(ui.nav.faq, locale) };
+  return pageMetadata(locale, "/faq/", t(ui.nav.faq, locale));
 }
 
 export default async function FaqPage({ params }: Props) {
