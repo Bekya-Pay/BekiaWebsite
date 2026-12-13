@@ -16,7 +16,7 @@ export const site = {
     en: "398 El Fanar Tower, Abu Qir Main Street, Mostafa Kamel, Sidi Gaber, Alexandria",
   } as L,
   social: {
-    facebook: "https://www.facebook.com/share/8JuvCKVahsNdQF4r/?mibextid=qi2Omg",
+    facebook: "https://www.facebook.com/bekyapay/",
     instagram: "https://www.instagram.com/bekyapay",
     linkedin: "https://www.linkedin.com/company/bekyapay/",
   },
@@ -33,7 +33,7 @@ export const headerLinks: HeaderLink[] = [
     id: "about",
     children: [
       { key: "visionMission", href: "/about/" },
-      { key: "whereWeAre", href: "/#contact" },
+      { key: "whereWeAre", href: "/#coverage" },
       { key: "ourServices", href: "/#services" },
     ],
   },
@@ -46,7 +46,7 @@ export const headerLinks: HeaderLink[] = [
     id: "contact",
     children: [
       { key: "customerService", href: site.whatsapp, external: true },
-      { key: "jobs", href: "https://tally.so/r/WOx6XR", external: true },
+      // { key: "jobs", href: "https://tally.so/r/WOx6XR", external: true },
       { key: "investors", href: `mailto:${site.email}?subject=${encodeURIComponent("Investment inquiry")}`, external: true },
     ],
   },

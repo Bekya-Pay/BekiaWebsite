@@ -7,31 +7,31 @@
   },
   {
     "type": "img",
-    "src": "/images/Team 2.webp",
-    "alt": ""
+    "src": "/images/Team 1.jpg",
+    "alt": "Mohamed Ebrahim - محمد ابراهيم"
   },
   {
     "type": "text",
     "tag": "span",
-    "en": "Omar",
-    "ar": "عمر"
+    "en": "Mohamed Ebrahim",
+    "ar": "محمد ابراهيم"
   },
   {
     "type": "text",
     "tag": "span",
-    "en": "Leading strategic initiatives, transformation, sales, partnerships, and cost reduction. Ensuring that the company continues to expand its impact and reach.",
-    "ar": "قيادة المبادرات الاستراتيجية والتحول والمبيعات والشراكات وخفض التكاليف. ضمان استمرار الشركة في توسيع تأثيرها ونطاقها."
+    "en": "Leads our mission, driving innovation and growth in sustainable recycling and waste management.",
+    "ar": "يقود مهمتنا، ويقود الابتكار والنمو في إعادة التدوير المستدام وإدارة النفايات."
   },
   {
     "type": "img",
     "src": "/images/Team 3.png",
-    "alt": ""
+    "alt": "Mohamed Hamdy - محمد حمدي"
   },
   {
     "type": "text",
     "tag": "span",
-    "en": "Hamdy",
-    "ar": "حمدي"
+    "en": "Mohamed Hamdy",
+    "ar": "محمد حمدي"
   },
   {
     "type": "text",
@@ -41,19 +41,19 @@
   },
   {
     "type": "img",
-    "src": "/images/Team 1.jpg",
-    "alt": ""
+    "src": "/images/Team 2.webp",
+    "alt": "Omar Saleh - عمر صالح"
   },
   {
     "type": "text",
     "tag": "span",
-    "en": "Ebrahim",
-    "ar": "ابراهيم"
+    "en": "Omar Saleh",
+    "ar": "عمر صالح"
   },
   {
     "type": "text",
     "tag": "span",
-    "en": "Leads our mission, driving innovation and growth in sustainable recycling and waste management.",
-    "ar": "يقود مهمتنا، ويقود الابتكار والنمو في إعادة التدوير المستدام وإدارة النفايات."
+    "en": "Leading strategic initiatives, transformation, sales, partnerships, and cost reduction. Ensuring that the company continues to expand its impact and reach.",
+    "ar": "قيادة المبادرات الاستراتيجية والتحول والمبيعات والشراكات وخفض التكاليف. ضمان استمرار الشركة في توسيع تأثيرها ونطاقها."
   }
 ]
