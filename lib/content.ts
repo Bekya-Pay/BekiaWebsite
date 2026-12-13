@@ -88,8 +88,19 @@ export const steps: { img: string; title: L; body: L }[] = [
   },
 ];
 
+/**
+ * Where we collect, in the order shown. `gov` is the governorate shape lit up on the map;
+ * `pin` names a point in egypt-map's cityPins when we serve a city rather than the whole governorate.
+ */
 export const coverage = {
-  active: ["alexandria", "ismailia", "beheira", "kafr-el-sheikh"],
+  areas: [
+    { gov: "alexandria", name: { ar: "الإسكندرية", en: "Alexandria" } },
+    { gov: "beheira", pin: "damanhour", name: { ar: "دمنهور", en: "Damanhour" } },
+    { gov: "beheira", pin: "kafr-el-dawwar", name: { ar: "كفر الدوار", en: "Kafr El Dawwar" } },
+    { gov: "ismailia", name: { ar: "الإسماعيلية", en: "Ismailia" } },
+    { gov: "dakahlia", pin: "mansoura", name: { ar: "المنصورة", en: "Mansoura" } },
+    { gov: "giza", name: { ar: "الجيزة", en: "Giza" } },
+  ] as { gov: string; pin?: string; name: L }[],
   note: { ar: "قريبًا في كل محافظات الجمهورية.", en: "Coming soon to every governorate in Egypt." },
 };
 

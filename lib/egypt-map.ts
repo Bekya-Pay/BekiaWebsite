@@ -4,7 +4,12 @@ export const mapViewBox = "0 0 1000 912";
 /* Giza's desert strip out to Bahariya, kept as plain background so the marketing map shows Giza as the Nile-side area only. */
 export const gizaDesert = "M218.6 366.7L324.6 366.5L340.5 344.8L374.1 331.2L402.0 311.9L416.1 284.5L417.7 270.6L423.4 244.4L480.9 196.2L491.7 189.6L518.0 188.1L526.0 213.4L533.2 213.4L535.1 219.6L534.0 223.7L532.5 225.1L534.8 230.0L533.2 235.9L540.0 238.3L540.0 183.7L539.3 183.6L539.7 182.5L540.0 180.3L539.5 177.5L539.7 175.4L538.9 172.8L539.0 170.4L538.4 168.4L535.2 165.8L534.5 164.0L533.9 161.2L534.6 158.8L534.2 156.0L534.8 154.5L533.2 151.3L531.8 150.7L530.6 150.3L529.5 149.6L527.6 147.1L526.1 146.3L523.7 144.6L523.0 143.6L521.7 142.7L519.1 143.6L517.7 144.5L515.4 143.8L514.5 143.0L513.6 141.4L513.2 139.5L512.7 137.8L512.2 136.8L510.4 137.0L509.1 136.1L509.8 134.6L509.7 132.8L507.9 131.9L506.0 131.8L505.1 132.5L504.0 133.2L498.9 137.8L494.3 141.7L460.6 169.7L400.8 202.6L333.0 269.0L256.9 285.7L218.6 366.7Z";
 
-export const damanhour = { x: 473, y: 70 };
+/* Pin points for cities we serve that aren't a whole governorate, in map units (see mapViewBox). */
+export const cityPins: Record<string, { x: number; y: number }> = {
+  damanhour: { x: 473, y: 70 },
+  "kafr-el-dawwar": { x: 446, y: 61 },
+  mansoura: { x: 546, y: 69 },
+};
 
 export const governorates: { id: string; en: string; ar: string; d: string; cx: number; cy: number }[] = [
  {
