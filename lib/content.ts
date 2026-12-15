@@ -136,10 +136,10 @@ export const collected: { key: "plastic" | "paper" | "metal" | "bulky"; name: L;
   },
   {
     key: "bulky",
-    name: { ar: "أجهزة وأثاث", en: "Devices & furniture" },
+    name: { ar: "أجهزة و خردة", en: "Devices & Scrap" },
     items: [
       { ar: "الأجهزة المنزلية والكهربائية", en: "Home and electrical appliances" },
-      { ar: "الأثاث القديم والمستعمل", en: "Old and used furniture" },
+      { ar: "الخردة", en: "Scrap" },
     ],
   },
 ];
@@ -175,16 +175,8 @@ export const services: { title: L; summary: L; body: L; images: string[] }[] = [
       en: "We advocate for the reuse of electronic devices to reduce e-waste and its environmental impact. Many discarded electronics can be repaired or repurposed, extending their lifespan, reducing the need for new production, and minimizing the disposal of hazardous materials like lead and mercury.",
     },
     images: ["/images/service_elec1.webp", "/images/service_elec2.webp"],
-  },
-  {
-    title: { ar: "إعادة استخدام الأثاث", en: "Furniture Reuse" },
-    summary: { ar: "الأثاث اللي لسه صالح بيتبرع بيه أو يتباع أو يتعاد استخدامه بدل ما يترمي.", en: "Usable furniture gets donated, resold or repurposed instead of thrown away." },
-    body: {
-      ar: "بدلاً من التخلص من الأثاث القابل للاستخدام، نشجع التبرع به أو إعادة بيعه أو إعادة استخدامه، مما يطيل دورة حياته ويقلل الحاجة إلى موارد وطاقة جديدة، ويدعم الاقتصاد الدائري ويخفف العبء على مكبات المخلفات.",
-      en: "Instead of discarding usable furniture, we encourage donation, resale, or repurposing, extending its lifecycle, reducing the need for new resources and energy, supporting a circular economy, and easing the burden on landfills.",
-    },
-    images: [],
-  },
+  }
+  
 ];
 
 /* ---------- About ---------- */
@@ -207,8 +199,8 @@ export const about: { title: L; body: L }[] = [
   {
     title: { ar: "تاريخنا", en: "Our History" },
     body: {
-      ar: "منذ إطلاقنا في مارس 2024، وصلنا إلى أكثر من 1000 منزل في الإسكندرية وعقدنا شراكات مع أكثر من 30 مؤسسة في عام واحد. أعدنا تدوير ما يقرب من 115 طنًا من المخلفات، وقمنا بتوعية أكثر من 10000 شخص بأهمية فصل المخلفات. كما أصلحنا وأعدنا بيع أكثر من 100 جهاز إلكتروني وقطعة أثاث بأسعار في المتناول لدعم المجتمعات الأكثر احتياجًا.",
-      en: "Since our launch in March 2024, we've reached over 1,000 homes in Alexandria and partnered with more than 30 institutions in just one year. We've recycled approximately 115 tons of waste and educated over 10,000 people on waste separation. We've also repaired and resold over 100 electronic devices and furniture pieces at affordable prices to support disadvantaged communities.",
+      ar: "منذ إطلاقنا في مارس 2024، وصلنا إلى أكثر من 1000 منزل في الإسكندرية وعقدنا شراكات مع أكثر من 30 مؤسسة في عام واحد. أعدنا تدوير ما يقرب من 115 طنًا من المخلفات، وقمنا بتوعية أكثر من 10000 شخص بأهمية فصل المخلفات. كما أصلحنا وأعدنا بيع أكثر من 100 جهاز إلكتروني وخردة بأسعار في المتناول لدعم المجتمعات الأكثر احتياجًا.",
+      en: "Since our launch in March 2024, we've reached over 1,000 homes in Alexandria and partnered with more than 30 institutions in just one year. We've recycled approximately 115 tons of waste and educated over 10,000 people on waste separation. We've also repaired and resold over 100 electronic devices and Scrap pieces at affordable prices to support disadvantaged communities.",
     },
   },
 ];

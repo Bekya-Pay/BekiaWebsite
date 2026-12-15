@@ -22,7 +22,7 @@ export default async function ServicesPage({ params }: Props) {
       <PageHero
         eyebrow={t(ui.nav.services, locale)}
         title={ar ? "حلول متكاملة لإدارة المخلفات" : "End-to-end waste management"}
-        body={ar ? "من الجمع والتوعية إلى إعادة استخدام الأجهزة والأثاث." : "From collection and awareness to reusing devices and furniture."}
+        body={ar ? "من الجمع والتوعية إلى إعادة استخدام الأجهزة والخردة." : "From collection and awareness to reusing devices and Scrap."}
       />
       <div className="mx-auto max-w-7xl divide-y divide-line px-4 md:px-8">
         {services.map((s, i) => (

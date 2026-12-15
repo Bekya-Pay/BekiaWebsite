@@ -38,8 +38,8 @@
   {
     "type": "text",
     "tag": "p",
-    "ar": "تقديم الخدمات: نستخدم بياناتك لتوفير خدماتنا لك، بما في ذلك جدولة عمليات جمع النفايات وشراء الأثاث والأجهزة.التواصل: قد نتصل بك عبر البريد الإلكتروني أو الهاتف لإبلاغك بتحديثات الخدمة أو طلب معلومات إضافية. التسويق: قد نستخدم بياناتك لإرسال عروض ترويجية ورسائل تسويقية ذات صلة بخدماتنا.تحسين الخدمات: نستخدم البيانات لتحليل كيفية استخدامك لخدماتنا وتحسينها.",
-    "en": "Providing Services: We use your data to provide our services, including scheduling waste collection and purchasing furniture and appliances. Communication: We may contact you via email or phone to notify you about service updates or request additional information. Marketing: We may use your data to send promotional offers and marketing messages related to our services. Service Improvement: We use data to analyze how you use our services and enhance them."
+    "ar": "تقديم الخدمات: نستخدم بياناتك لتوفير خدماتنا لك، بما في ذلك جدولة عمليات جمع النفايات وشراء لخردة والأجهزة.التواصل: قد نتصل بك عبر البريد الإلكتروني أو الهاتف لإبلاغك بتحديثات الخدمة أو طلب معلومات إضافية. التسويق: قد نستخدم بياناتك لإرسال عروض ترويجية ورسائل تسويقية ذات صلة بخدماتنا.تحسين الخدمات: نستخدم البيانات لتحليل كيفية استخدامك لخدماتنا وتحسينها.",
+    "en": "Providing Services: We use your data to provide our services, including scheduling waste collection and purchasing Scrap and appliances. Communication: We may contact you via email or phone to notify you about service updates or request additional information. Marketing: We may use your data to send promotional offers and marketing messages related to our services. Service Improvement: We use data to analyze how you use our services and enhance them."
   },
   {
     "type": "text",
@@ -224,7 +224,7 @@
   {
     "type": "text",
     "tag": "p",
-    "ar": "الشروط الخاصة بالخدمات: قم بتضمين شروط خاصة تتعلق بجمع النفايات وشراء الأثاث والأجهزة.",
-    "en": "Service-Specific Terms: Include terms related to waste collection, furniture, and appliance purchases."
+    "ar": "الشروط الخاصة بالخدمات: قم بتضمين شروط خاصة تتعلق بجمع النفايات وشراء الخردة والأجهزة.",
+    "en": "Service-Specific Terms: Include terms related to waste collection, Scrap, and appliance purchases."
   }
 ]

@@ -112,7 +112,7 @@ const mockCollect: CollectItem[] = [
   ["🔩", "حديد", "Iron", "waste"],
   ["🥤", "ألومنيوم", "Aluminium", "waste"],
   ["🍼", "علب لبن الأطفال", "Baby milk tins", "waste"],
-  ["🛋️", "أثاث", "Furniture", "scrap"],
+  ["🛋️", "خردة", "scrap"],
   ["📺", "تلفزيون", "Television", "scrap"],
   ["🧊", "ثلاجة", "Fridge", "scrap"],
   ["🧺", "غسالة", "Washing machine", "scrap"],

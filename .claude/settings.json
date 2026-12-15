@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep -on '{ id: \"[a-z-]*\", en: \"[^\"]*\", ar: \"[^\"]*\"' lib/egypt-map.ts)",
+      "Bash(npx tsc *)",
+      "Bash(npx next *)",
+      "Bash(npm run *)"
+    ]
+  }
+}

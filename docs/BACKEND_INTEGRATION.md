@@ -229,7 +229,7 @@ Same fields as clients (`id`, `name_ar`, `name_en`, `image`). `name_*` are optio
 | `id` | integer | yes | list key |
 | `name_ar` / `name_en` | string or null | **yes** | the label on the sticker (at least one language) |
 | `image` | string (URL) | **yes** | the item's icon (keep it colourful) |
-| `kind` | `"waste"` or `"scrap"` | **yes** | group. `waste` = "Recyclables" (plastic, paper, metals, glass...). `scrap` = "Furniture & devices" (appliances, furniture, electronics) |
+| `kind` | `"waste"` or `"scrap"` | **yes** | group. `waste` = "Recyclables" (plastic, paper, metals, glass...). `scrap` = "Scrap & devices" (appliances, Scrap, electronics) |
 
 Any other `kind` value is ignored by the grouping and the item will **not** appear.
 

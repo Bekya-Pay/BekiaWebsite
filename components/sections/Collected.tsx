@@ -51,7 +51,7 @@ export default function Collected({ locale, index }: { locale: Locale; index?: n
         body={
           failed
             ? ar ? "افرز مخلفاتك في الأربع صناديق دول، واحنا نستلمها منك." : "Sort your recyclables into these four bins, and we'll pick them up."
-            : ar ? "من المخلفات اليومية للأثاث والأجهزة القديمة، احنا نستلمها منك." : "From everyday recyclables to old furniture and devices, we'll pick them up."
+            : ar ? "من المخلفات اليومية و الخردة والأجهزة القديمة، احنا نستلمها منك." : "From everyday recyclables and Scrap and devices, we'll pick them up."
         }
       />
       {failed ? <Bins locale={locale} /> : <ItemGrid items={items} locale={locale} />}
@@ -61,7 +61,7 @@ export default function Collected({ locale, index }: { locale: Locale; index?: n
 
 const groups = [
   { kind: "waste", label: { ar: "مخلفات قابلة لإعادة التدوير", en: "Recyclables" }, tape: "#ffca0a" },
-  { kind: "scrap", label: { ar: "خردة وأثاث وأجهزة", en: "Furniture & devices" }, tape: "#9fd8b8" },
+  { kind: "scrap", label: { ar: "خردة وأجهزة", en: "Scrap & devices" }, tape: "#9fd8b8" },
 ] as const;
 
 /** Sticker colours and tilts cycle by position so the board looks hand-stuck but never reshuffles between renders. */

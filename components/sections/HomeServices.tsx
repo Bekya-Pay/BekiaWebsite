@@ -18,7 +18,7 @@ const icons = [
   (p: P) => <svg {...line} {...p}><path d="M2 9.5 12 5l10 4.5-10 4.5L2 9.5Z" /><path d="M6 11.5V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5M22 9.5V15" /></svg>,
   // Electronics: phone with a refresh loop
   (p: P) => <svg {...line} {...p}><rect x="6" y="2.5" width="12" height="19" rx="2.5" /><path d="M14.5 10a2.8 2.8 0 1 0 .3 3M14.8 8.6V10h-1.4" /></svg>,
-  // Furniture: armchair
+  // Scrap: armchair
   (p: P) => <svg {...line} {...p}><path d="M5 11V7a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4" /><path d="M3 12a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3v-5ZM6 17v3M18 17v3" /></svg>,
 ];
 
