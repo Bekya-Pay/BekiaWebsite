@@ -33,6 +33,10 @@ const descriptions: Record<string, L> = {
     ar: "آخر أخبار بيكيا باي.",
     en: "The latest BekyaPay news.",
   },
+  "/careers/": {
+    ar: "الوظائف المتاحة في بيكيا باي: قدّم طلبك وارفع سيرتك الذاتية في خطوات بسيطة.",
+    en: "Jobs at BekyaPay: apply and upload your CV in a few simple steps.",
+  },
   "/terms/": {
     ar: "الشروط والأحكام لاستخدام بيكيا باي.",
     en: "Terms and conditions for using BekyaPay.",

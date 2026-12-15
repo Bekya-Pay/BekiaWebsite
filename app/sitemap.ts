@@ -4,7 +4,7 @@ import { site } from "@/lib/site";
 
 export const dynamic = "force-static";
 
-const paths = ["/", "/about/", "/services/", "/team/", "/events/", "/sustainability/", "/faq/", "/news/", "/terms/"];
+const paths = ["/", "/about/", "/services/", "/team/", "/events/", "/sustainability/", "/careers/", "/faq/", "/news/", "/terms/"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return paths.flatMap((path) =>

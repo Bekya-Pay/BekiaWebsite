@@ -46,7 +46,8 @@ export const headerLinks: HeaderLink[] = [
     id: "contact",
     children: [
       { key: "customerService", href: site.whatsapp, external: true },
-      // { key: "jobs", href: "https://tally.so/r/WOx6XR", external: true },
+      // Our own application form since 2026-12-15, in place of the Tally form this used to open
+      // { key: "jobs", href: "/careers/" },
       { key: "investors", href: `mailto:${site.email}?subject=${encodeURIComponent("Investment inquiry")}`, external: true },
     ],
   },
@@ -59,6 +60,7 @@ export const navLinks = [
   { key: "team", href: "/team/" },
   { key: "events", href: "/events/" },
   { key: "sustainability", href: "/sustainability/" },
+  { key: "jobs", href: "/careers/" },
   { key: "faq", href: "/faq/" },
 ] as const;
 
