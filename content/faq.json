@@ -32,14 +32,14 @@
   {
     "type": "text",
     "tag": "p",
-    "ar": "نظام حالاً ♻️: المندوب بييجيلك يجمع المخلفات مفصولة، وبنحسب قيمتها وبنحولك فلوسها فوراً بعد الاستلام على محفظتك الإلكترونية أو إنستا باي (InstaPay).",
-    "en": "Halan ♻️ system: The agent comes to collect your sorted waste, we calculate its value, and transfer the money straight to your e-wallet or InstaPay right after pickup."
+    "ar": "نظام حالاً ♻️: المندوب بييجيلك يجمع المخلفات مفصولة، وبنحسب قيمتها وبنحولك فلوسها فوراً بعد الاستلام على محفظتك الإلكترونية.",
+    "en": "Halan ♻️ system: The agent comes to collect your sorted waste, we calculate its value, and transfer the money straight to your e-wallet"
   },
   {
     "type": "text",
     "tag": "p",
-    "ar": "نظام تحويش ♻️: المندوب بييجيلك على مدار زيارات يجمع المخلفات مفصولة، والكميات بتتسجل على التطبيق أول بأول. بعد الزيارة الرابعة، بنحسب إجمالي المبلغ وبنحولهولك على المحفظة أو إنستا باي، بس بسعر أعلى من نظام \"حالاً\".",
-    "en": "Tahweesh ♻️ system: The agent visits you over multiple trips to collect sorted waste, with the quantities logged in the app each time. After the 4th visit, we calculate the total amount and transfer it to your wallet or InstaPay, at a higher price than the \"Halan\" system."
+    "ar": "نظام تحويش ♻️: المندوب بييجيلك على مدار زيارات يجمع المخلفات مفصولة، والكميات بتتسجل على التطبيق أول بأول. بعد الزيارة الرابعة، بنحسب إجمالي المبلغ وبنحولهولك على المحفظة الخاصة، بس بسعر أعلى من نظام \"حالاً\".",
+    "en": "Tahweesh ♻️ system: The agent visits you over multiple trips to collect sorted waste, with the quantities logged in the app each time. After the 4th visit, we calculate the total amount and transfer it to your e-wallet, at a higher price than the \"Halan\" system."
   },
   {
     "type": "text",
@@ -121,12 +121,6 @@
   },
   {
     "type": "text",
-    "tag": "p",
-    "ar": "إنستا باي (InstaPay)",
-    "en": "InstaPay"
-  },
-  {
-    "type": "text",
     "tag": "h2",
     "ar": "9- طب لو معنديش محفظة إلكترونية أعمل إيه؟",
     "en": "9- What if I don't have an e-wallet?"
@@ -134,8 +128,8 @@
   {
     "type": "text",
     "tag": "p",
-    "ar": "تقدري تستخدمي حساب إنستا باي الخاص بأي حد من عائلتك، ولو مفيش أي وسيلة تحويل متاحة، كلمي خدمة العملاء وهما هيساعدوكي تلاقي حل.",
-    "en": "You can use an InstaPay account belonging to a family member, and if no transfer method is available at all, contact customer service and they'll help you find a solution."
+    "ar": "تقدري تستخدمي المحفظة الخاصة بأي حد من عائلتك، ولو مفيش أي وسيلة تحويل متاحة، كلمي خدمة العملاء وهما هيساعدوكي تلاقي حل.",
+    "en": "You can use e-Wallet account belonging to a family member, and if no transfer method is available at all, contact customer service and they'll help you find a solution."
   },
   {
     "type": "text",
