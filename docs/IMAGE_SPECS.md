@@ -35,7 +35,7 @@ Details of every field are in `docs/BACKEND_INTEGRATION.md`.
 
 ### Notes per image
 
-- **A1 / A2 logos:** pad the artwork evenly and leave the background transparent, because the pill is white. Partner logos are shown grayscale at 80% opacity until hover, so they must stay readable in gray. SVG is best.
+- **A1 / A2 logos:** pad the artwork evenly and leave the background transparent, because the pill is white. Partner logos are shown in their original colours. SVG is best.
 - **A3 icons:** full-colour, about 8% padding, one illustration style across all items. They sit on a pastel sticker, so transparency is required. Only `kind` = `waste` or `scrap` is shown.
 - **A4 photos:** square. A `null` image shows a yellow circle with the first letter of the name.
 - **A5 / A6 news photos:** the card and the detail photo no longer crop. The sharp photo is drawn `object-contain` over a blurred copy of itself, so a non-16:9 photo shows in full with a soft blurred fill on the sides. **16:9 is still the best choice** because it fills the frame with no blurred bars. Only the square thumbnails under the detail photo center-crop, so keep the subject in the middle 70% of the photo.

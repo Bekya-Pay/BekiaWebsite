@@ -197,7 +197,7 @@ Breakpoints used below follow Tailwind: **mobile** < 768 px, **tablet** 768–10
 |---|---|
 | Component | `components/sections/LogoMarquee.tsx` (title "Partners & investors") |
 | Appears | Home page, above the news section |
-| Look | Centered, wrapping row of grayscale logos that turn to full colour on hover |
+| Look | Centered, wrapping row of logos in their original colours |
 | Item limit | None (wraps onto more rows) |
 
 Same fields as clients (`id`, `name_ar`, `name_en`, `image`). `name_*` are optional here and used as `alt` and tooltip.
@@ -213,7 +213,7 @@ Same fields as clients (`id`, `name_ar`, `name_en`, `image`). `name_*` are optio
 | Desktop | height 112, width up to 256 |
 
 - **Upload:** transparent PNG or SVG. Raster minimum **800 × 340 px** (3× on desktop), max **500 KB**.
-- Logos are shown grayscale at 80% opacity by default, so use logos that stay readable in gray.
+- Logos are shown in their original colours at full opacity.
 
 ### 3.3 What we collect (`collect`)
 

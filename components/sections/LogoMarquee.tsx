@@ -52,7 +52,7 @@ export default function LogoMarquee({
                     src={p.image.startsWith("http") ? p.image : asset(p.image)}
                     alt={name}
                     loading="lazy"
-                    className="h-20 w-auto max-w-52 object-contain opacity-80 grayscale transition hover:opacity-100 hover:grayscale-0 md:h-28 md:max-w-64"
+                    className="h-20 w-auto max-w-52 object-contain md:h-28 md:max-w-64"
                   />
                 </li>
               );
