@@ -69,8 +69,13 @@ function Gallery({ photos, ar }: { photos: string[]; ar: boolean }) {
   const main = photos[Math.min(i, photos.length - 1)];
   return (
     <div>
-      {/* eslint-disable-next-line @next/next/no-img-element -- remote image from the API */}
-      <img src={main} alt="" className="aspect-video w-full rounded-3xl bg-line object-cover" />
+      <div className="relative aspect-video w-full overflow-hidden rounded-3xl bg-line">
+        {/* Blurred copy fills the frame; the sharp photo sits on top uncropped. */}
+        {/* eslint-disable-next-line @next/next/no-img-element -- remote image from the API */}
+        <img src={main} alt="" aria-hidden className="absolute inset-0 size-full scale-110 object-cover blur-2xl" />
+        {/* eslint-disable-next-line @next/next/no-img-element -- remote image from the API */}
+        <img src={main} alt="" className="relative size-full object-contain" />
+      </div>
       {photos.length > 1 && (
         <ul className="mt-3 grid grid-cols-4 gap-3 sm:grid-cols-5 md:gap-4">
           {photos.map((src, n) => (

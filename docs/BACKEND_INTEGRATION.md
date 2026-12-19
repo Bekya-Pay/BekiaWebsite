@@ -317,14 +317,14 @@ export, so anything that rewrites the URL must carry the query across — the la
 
 | Where | Mobile | Tablet | Desktop |
 |---|---|---|---|
-| Home card (16:9 crop) | about 358 × 201 | about 219 × 123 | about 389 × 219 |
-| Detail large photo (16:9 crop) | about 358 × 201 | about 704 × 396 | about 704 × 396 |
+| Home card (16:9 frame) | about 358 × 201 | about 219 × 123 | about 389 × 219 |
+| Detail large photo (16:9 frame) | about 358 × 201 | about 704 × 396 | about 704 × 396 |
 | Detail thumbnails (square crop) | about 80 × 80 (4 per row) | about 131 × 131 (5 per row) | about 131 × 131 |
 
 - **Upload one file per photo at 1600 × 900 px (16:9)**. It covers the largest slot at 2× retina, and the browser scales it down for the smaller slots.
 - Format: **JPG or WebP**, quality about 80, target **150 to 300 KB**, hard max **500 KB**.
-- Keep the subject in the **center 70%**: the card crops to 16:9 and the thumbnails to a **square** (center crop), so edges can be cut.
-- Photos that are not 16:9 are cropped with `object-cover`, never stretched.
+- The card and the large detail photo **do not crop**: the full photo is shown (`object-contain`) over a blurred copy of itself, so a photo that is not 16:9 gets soft blurred bars on its sides. 16:9 gives a perfect fit with no bars. Only the square **thumbnails** center-crop, so keep the subject in the **center 70%**.
+- Photos are never stretched. See `docs/IMAGE_SPECS.md` for every image on the site.
 - The site sends the same URL to every device. For faster mobile loading, the backend can serve a smaller version when asked (for example `?w=800`), but the site does not request it yet.
 
 ### 3.6 Sections that are **not** driven by the backend

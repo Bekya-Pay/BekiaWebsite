@@ -21,9 +21,12 @@ export default function NewsCard({ post, locale }: { post: Post; locale: Locale 
   const excerpt = pick(post, "excerpt", locale);
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-3xl border border-line bg-bg transition hover:-translate-y-1 hover:shadow-[0_20px_40px_-24px_rgb(0_0_0/0.25)]">
-      <div className="aspect-video overflow-hidden bg-surface">
+      <div className="relative aspect-video overflow-hidden bg-surface">
+        {/* Blurred copy fills the box; the sharp photo sits on top uncropped (object-contain). */}
         {/* eslint-disable-next-line @next/next/no-img-element -- remote image from the API */}
-        <img src={post.image} alt="" loading="lazy" className="size-full object-cover transition duration-500 group-hover:scale-105" />
+        <img src={post.image} alt="" aria-hidden loading="lazy" className="absolute inset-0 size-full scale-110 object-cover blur-2xl" />
+        {/* eslint-disable-next-line @next/next/no-img-element -- remote image from the API */}
+        <img src={post.image} alt="" loading="lazy" className="relative size-full object-contain transition duration-500 group-hover:scale-[1.03]" />
       </div>
       <div className="flex flex-1 flex-col p-6 md:p-8">
         <time dateTime={post.published_at} className="text-sm text-muted">
