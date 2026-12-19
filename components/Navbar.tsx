@@ -31,9 +31,14 @@ export default function Navbar({ locale }: { locale: Locale }) {
   const [current, setCurrent] = useState<string>("home");
   useEffect(() => {
     if (!onHome) return;
-    const sections = headerLinks
-      .map((l) => document.getElementById(l.id))
-      .filter((el): el is HTMLElement => !!el);
+    // Watch every section, not just the ones in the header: scrolling into a section with no nav item
+    // (Team, News…) then moves `current` to an id nothing matches, so no item stays lit by mistake.
+    const found = new Set<HTMLElement>(document.querySelectorAll<HTMLElement>("section[id]"));
+    headerLinks.forEach((l) => {
+      const el = document.getElementById(l.id);
+      if (el) found.add(el);
+    });
+    const sections = [...found];
     const observer = new IntersectionObserver(
       (entries) => {
         for (const e of entries) if (e.isIntersecting) setCurrent(e.target.id);

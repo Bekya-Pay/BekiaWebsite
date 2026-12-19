@@ -39,7 +39,7 @@ export default async function TeamPage({ params }: Props) {
                   <p className="mt-2 leading-relaxed text-muted">{t(m.bio, locale)}</p>
                 </div>
                 {m.linkedin && (
-                  <a href={m.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="grid size-10 shrink-0 place-items-center rounded-full border border-line transition hover:bg-ink hover:text-white">
+                  <a href={m.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="grid size-10 shrink-0 place-items-center rounded-full border border-line transition hover:border-[#0a66c2] hover:bg-[#0a66c2] hover:text-white">
                     <Linkedin width={18} height={18} />
                   </a>
                 )}
