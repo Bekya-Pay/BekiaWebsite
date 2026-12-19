@@ -95,7 +95,7 @@ export default function Coverage({ locale, index }: { locale: Locale; index?: nu
         <Reveal className="relative mx-auto w-full max-w-[600px]">
           <MapView box={mapViewBox} hover={hover} setHover={setHover} tip={!!hovered && !inDelta(hovered)} locale={locale} label={ar ? "خريطة مصر" : "Map of Egypt"} />
           {/* Zoomed Delta inset, over the empty Western Desert. */}
-          <div className="mt-4 w-full rounded-2xl md:absolute md:bottom-0 md:start-0 md:mt-0 md:w-[58%] border border-line bg-surface/95 p-2 shadow-lg backdrop-blur">
+          <div className={`mt-4 w-full rounded-2xl border border-line bg-surface/95 p-2 shadow-lg backdrop-blur md:absolute md:bottom-0 md:start-0 md:mt-0 md:w-[58%] md:transition-opacity md:duration-200 ${hovered && inDelta(hovered) ? "md:opacity-100" : "md:pointer-events-none md:opacity-0"}`}>
             <p className="px-2 pt-1 text-xs font-medium text-muted">{ar ? "الدلتا والقناة" : "Delta & Canal"}</p>
             <MapView box={DELTA_BOX} zoom={3.6} hover={hover} setHover={setHover} tip={!!hovered && inDelta(hovered)} locale={locale} label={ar ? "خريطة الدلتا" : "Delta map"} />
           </div>
@@ -129,7 +129,7 @@ function MapView({
   const hoveredCities = hovered ? citiesIn(hovered.id, hovered.en) : [];
   return (
     <div className="relative">
-      <svg viewBox={box} className="h-auto w-full overflow-hidden" role="img" aria-label={label}>
+      <svg viewBox={box} className={`h-auto w-full ${zoom > 1 ? "overflow-hidden" : "overflow-visible"}`} role="img" aria-label={label}>
         <path d={gizaDesert} className="fill-line stroke-bg" strokeWidth={1.5 / zoom} pointerEvents="none" />
         {governorates.map((g) => {
           const on = active.has(g.id);
@@ -191,10 +191,10 @@ function MapView({
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-[calc(100%+14px)] whitespace-nowrap rounded-xl bg-dark px-3 py-2 text-sm text-white shadow-lg"
+            className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-[calc(100%+14px)] whitespace-nowrap rounded-xl bg-dark px-4 py-2 text-sm leading-relaxed text-white shadow-lg"
             style={{ left: `${((hovered.cx - x0) / w) * 100}%`, top: `${((hovered.cy - y0) / h) * 100}%` }}
           >
-            <span className="font-semibold">{ar ? hovered.ar : hovered.en}</span>
+            <span className="inline-block px-1 font-semibold">{ar ? hovered.ar : hovered.en}</span>
             <span className={`ms-2 ${active.has(hovered.id) ? "text-accent" : "text-white/60"}`}>
               {active.has(hovered.id) ? (ar ? "متاح الآن" : "Live now") : ar ? "قريبًا" : "Coming soon"}
             </span>
