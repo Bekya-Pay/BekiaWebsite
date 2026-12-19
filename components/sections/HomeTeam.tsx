@@ -1,5 +1,5 @@
 import Button from "@/components/ui/Button";
-import FitImage from "@/components/ui/FitImage";
+import Image from "next/image";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { Arrow, Linkedin } from "@/components/ui/icons";
@@ -23,11 +23,12 @@ export default function HomeTeam({ locale }: { locale: Locale }) {
           <Reveal key={m.img} delay={i * 0.1}>
             <article className="group">
               <div className="relative aspect-[15/16] overflow-hidden rounded-3xl bg-line">
-                <FitImage
+                <Image
                   src={asset(m.img)}
                   alt={t(m.name, locale)}
+                  fill
                   sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"
-                  className="transition duration-700 group-hover:scale-[1.03]"
+                  className="object-cover transition duration-700 group-hover:scale-105"
                 />
               </div>
               <div className="mt-5 flex items-start justify-between gap-4">

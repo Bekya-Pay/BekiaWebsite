@@ -275,10 +275,11 @@ function cardsOf(blocks: Block[]) {
 
 export const events = cardsOf(eventsRaw as Block[]);
 
+/** Same order as the cards: Mohamed Ibrahim, Mohamed Hamdy, Omar Saleh. */
 const teamLinkedin = [
-  "https://www.linkedin.com/in/omarsalehali",
-  "https://www.linkedin.com/in/mohamed-hamdy-186ba5141",
   "https://www.linkedin.com/in/mohamed-ibrahim-4367501b8",
+  "https://www.linkedin.com/in/mohamed-hamdy-186ba5141",
+  "https://www.linkedin.com/in/omarsalehali",
 ];
 export const team = cardsOf(teamRaw as Block[]).map((m, i) => ({
   img: m.img,
