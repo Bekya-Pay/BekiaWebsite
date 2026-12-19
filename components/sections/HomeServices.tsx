@@ -1,5 +1,4 @@
 import FitImage from "@/components/ui/FitImage";
-import Link from "next/link";
 import Button from "@/components/ui/Button";
 import GlowCard from "@/components/ui/GlowCard";
 import Reveal from "@/components/ui/Reveal";
@@ -38,12 +37,9 @@ export default function HomeServices({ locale }: { locale: Locale }) {
             eyebrow={t(ui.nav.ourServices, locale)}
             title={ar ? "حلول متكاملة لإدارة المخلفات" : "End-to-end waste management"}
           />
-          <Link
-            href={`/${locale}/services/`}
-            className="mb-8 inline-flex items-center gap-2 font-semibold underline-offset-4 hover:underline md:mb-10"
-          >
+          <Button href={`/${locale}/services/`} variant="dark" className="mb-8 md:mb-10">
             {ar ? "كل الخدمات" : "All services"} <Arrow width={16} height={16} />
-          </Link>
+          </Button>
         </div>
 
         <div className="grid gap-4 md:auto-rows-fr md:grid-cols-12 md:gap-5">

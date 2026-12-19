@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import Button from "@/components/ui/Button";
+import { Arrow } from "@/components/ui/icons";
 import NewsCard from "@/components/ui/NewsCard";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { getNews } from "@/lib/api";
@@ -31,12 +32,9 @@ export default function News({ locale, index }: { locale: Locale; index?: number
           {shown && shown.length > 0 && (
             <div className="mb-8 flex items-center gap-3 md:mb-10">
               <SliderArrows trackRef={track} ar={ar} />
-              <Link
-                href={`/${locale}/news/`}
-                className="inline-flex h-11 items-center rounded-full border border-line px-6 font-semibold transition hover:border-accent hover:bg-accent hover:text-accent-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-              >
-                {ar ? "كل الأخبار" : "All news"}
-              </Link>
+              <Button href={`/${locale}/news/`} variant="dark">
+                {ar ? "كل الأخبار" : "All news"} <Arrow width={16} height={16} />
+              </Button>
             </div>
           )}
         </div>
