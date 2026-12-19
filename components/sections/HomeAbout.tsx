@@ -1,4 +1,4 @@
-import Image from "next/image";
+import FitImage from "@/components/ui/FitImage";
 import { darkTile } from "@/components/ui/DarkPanel";
 import GlowCard from "@/components/ui/GlowCard";
 import Reveal from "@/components/ui/Reveal";
@@ -21,7 +21,7 @@ export default function HomeAbout({ locale }: { locale: Locale }) {
       <div className="grid gap-4 md:grid-cols-12 md:gap-5">
         <Reveal className="md:col-span-4 md:row-span-2">
           <div className="relative h-full min-h-[26rem] overflow-hidden rounded-3xl">
-            <Image src="/images/Home2.webp" alt="" fill sizes="(min-width:768px) 33vw, 100vw" className="object-cover" />
+            <FitImage src="/images/Home2.webp" alt="" sizes="(min-width:768px) 33vw, 100vw" />
             <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/70 to-transparent" />
             <div className="absolute bottom-5 start-5 end-5 rounded-2xl border border-white/15 bg-black/50 p-4 text-white backdrop-blur-xl">
               <p className="text-sm text-white/70">{ar ? "انطلقنا في" : "Launched in"}</p>

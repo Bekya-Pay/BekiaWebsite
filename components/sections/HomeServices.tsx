@@ -1,4 +1,4 @@
-import Image from "next/image";
+import FitImage from "@/components/ui/FitImage";
 import Link from "next/link";
 import Button from "@/components/ui/Button";
 import GlowCard from "@/components/ui/GlowCard";
@@ -50,12 +50,11 @@ export default function HomeServices({ locale }: { locale: Locale }) {
           <Reveal className="md:col-span-7 md:row-span-3">
             <GlowCard className={`${tile} flex flex-col overflow-hidden`}>
               <div className="relative aspect-[16/10] overflow-hidden bg-line md:aspect-auto md:h-80 lg:h-96">
-                <Image
+                <FitImage
                   src={asset(main.images[0])}
                   alt=""
-                  fill
                   sizes="(min-width:768px) 58vw, 100vw"
-                  className="object-cover transition duration-700 group-hover/glow:scale-105"
+                  className="transition duration-700 group-hover/glow:scale-[1.03]"
                 />
               </div>
               <div className="p-8 md:p-10">

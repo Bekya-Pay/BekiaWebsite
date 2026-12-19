@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import Image from "next/image";
+import FitImage from "@/components/ui/FitImage";
 import PageHero from "@/components/sections/PageHero";
 import Reveal from "@/components/ui/Reveal";
 import { services } from "@/lib/content";
@@ -37,7 +37,7 @@ export default async function ServicesPage({ params }: Props) {
                 <div className="mt-10 grid grid-cols-2 gap-4">
                   {s.images.map((src) => (
                     <div key={src} className="relative aspect-[4/3] overflow-hidden rounded-2xl">
-                      <Image src={asset(src)} alt="" fill sizes="(min-width:768px) 30vw, 50vw" className="object-cover transition duration-700 hover:scale-105" />
+                      <FitImage src={asset(src)} alt="" sizes="(min-width:768px) 30vw, 50vw" className="transition duration-700 hover:scale-[1.03]" />
                     </div>
                   ))}
                 </div>

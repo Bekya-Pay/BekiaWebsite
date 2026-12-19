@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import Image from "next/image";
+import FitImage from "@/components/ui/FitImage";
 import PageHero from "@/components/sections/PageHero";
 import Reveal from "@/components/ui/Reveal";
 import { events } from "@/lib/content";
@@ -24,7 +24,7 @@ export default async function EventsPage({ params }: Props) {
           <Reveal key={e.img} delay={(i % 3) * 0.08}>
             <article className="group h-full overflow-hidden rounded-3xl border border-line bg-surface">
               <div className="relative aspect-[4/3] overflow-hidden bg-line">
-                <Image src={asset(e.img)} alt={t(e.title, locale)} fill sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="object-cover transition duration-700 group-hover:scale-105" />
+                <FitImage src={asset(e.img)} alt={t(e.title, locale)} sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="transition duration-700 group-hover:scale-[1.03]" />
               </div>
               <div className="p-6">
                 <h2 className="text-lg">{t(e.title, locale)}</h2>

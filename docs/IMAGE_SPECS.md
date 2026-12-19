@@ -68,8 +68,13 @@ These do **not** come from the dashboard. Replace the file (same name) and redep
 | B17 | Browser tab icon | `favicon.ico` | 16 / 32 / 48 px | 1:1 | n/a | |
 | B18 | Home demo video | `videos/app-demo.mp4`, poster `app-demo.jpg` | portrait phone frame | match the video | n/a | keep under about 10 MB |
 
+### Which frames crop and which don't
+
+- **Uncropped (full photo over a blurred copy, `FitImage`):** B4 (the About tile only), B5, B6, B10, B11 and the news images A5. A photo that does not match the ratio shows soft blurred bars; matching the ratio gives a perfect fit.
+- **Still cropped on purpose (`object-cover`):** B1, B2, B7 and the B4 stats band on the About page, which are full-bleed backgrounds or fixed phone frames, so keep the subject in the center 70–80%.
+
 ### Rules for every hard-coded image
 
 - Prefer **WebP**, quality about 80, target **under 250 KB** per photo.
-- Photos shown with `object-cover` are cropped to their box, so keep the subject in the center 70–80%.
+- Upload at the ratio listed so the frame fills with no blurred bars.
 - Keep both the `.webp` and the `.jpg` pair for the hero and any image listed in B3, since share previews need JPG.
