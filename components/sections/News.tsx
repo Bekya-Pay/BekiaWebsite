@@ -40,26 +40,30 @@ export default function News({ locale, index }: { locale: Locale; index?: number
             </div>
           )}
         </div>
+      </div>
 
-        <div
-          ref={track}
-          className="-my-4 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        >
-          {items === null &&
-            Array.from({ length: SKELETONS }, (_, i) => (
-              <div key={i} className={`${slide} h-96 animate-pulse rounded-3xl bg-line`} />
-            ))}
-
-          {shown?.map((x) => (
-            <div key={x.id} className={`${slide} flex [&>article]:w-full`}>
-              <NewsCard post={x} locale={locale} />
-            </div>
+      <div
+        ref={track}
+        className={`-my-4 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${gutter}`}
+      >
+        {items === null &&
+          Array.from({ length: SKELETONS }, (_, i) => (
+            <div key={i} className={`${slide} h-96 animate-pulse rounded-3xl bg-line`} />
           ))}
-        </div>
+
+        {shown?.map((x) => (
+          <div key={x.id} className={`${slide} flex [&>article]:w-full`}>
+            <NewsCard post={x} locale={locale} />
+          </div>
+        ))}
       </div>
     </section>
   );
 }
+
+/** Full-bleed track whose padding lines the first card up with the page container (max-w-7xl, px-4 / md:px-8). */
+const gutter =
+  "ps-[max(1rem,calc((100%_-_80rem)/2_+_1rem))] pe-[max(1rem,calc((100%_-_80rem)/2_+_1rem))] scroll-ps-[max(1rem,calc((100%_-_80rem)/2_+_1rem))] md:ps-[max(2rem,calc((100%_-_80rem)/2_+_2rem))] md:pe-[max(2rem,calc((100%_-_80rem)/2_+_2rem))] md:scroll-ps-[max(2rem,calc((100%_-_80rem)/2_+_2rem))]";
 
 /** 1 card on phones, 2 on tablets, 3 on desktop; each snaps to the start edge. */
 const slide = "shrink-0 snap-start basis-[85%] sm:basis-[calc(50%-12px)] lg:basis-[calc(33.333%-16px)]";
