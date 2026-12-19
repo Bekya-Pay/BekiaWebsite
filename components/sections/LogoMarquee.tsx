@@ -1,6 +1,6 @@
 "use client";
 
-import SectionHeader from "@/components/ui/SectionHeader";
+import Reveal from "@/components/ui/Reveal";
 import { getPartners, pick } from "@/lib/api";
 import { fallbackPartners } from "@/lib/fallback";
 import { type Locale } from "@/lib/i18n";
@@ -10,12 +10,11 @@ import { useRemoteOr } from "@/lib/useRemote";
 /** Still strip of partner (investor) logos from the API; falls back to the legacy sponsor logos. */
 export default function LogoMarquee({
   locale,
-  eyebrow,
   title,
   children,
 }: {
   locale: Locale;
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   /** Extra content under the strip. */
   children?: React.ReactNode;
@@ -25,10 +24,15 @@ export default function LogoMarquee({
   // Staff left the section empty: leave it out.
   if (items && !items.length) return null;
   return (
-    <section ref={ref} id="partners" className="scroll-mt-20 overflow-hidden py-12 md:py-16">
-      <div className="mx-auto max-w-7xl px-4 md:px-8">
-        <SectionHeader eyebrow={eyebrow} title={title} />
+    <section ref={ref} id="partners" className="relative isolate scroll-mt-20 overflow-hidden py-12 md:py-16">
+      {/* Same yellow glow as the clients section, fading out top and bottom. */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,transparent,black_30%,black_85%,transparent)]">
+        <div className="absolute left-1/2 top-1/2 h-[30rem] w-[min(72rem,100vw)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/15 blur-[100px]" />
       </div>
+
+      <Reveal className="mx-auto mb-10 max-w-7xl px-4 text-center md:mb-14 md:px-8">
+        <h2 className="text-3xl leading-tight md:text-4xl">{title}</h2>
+      </Reveal>
 
       <div className="mx-auto max-w-7xl px-4 md:px-8">
         {items === null ? (

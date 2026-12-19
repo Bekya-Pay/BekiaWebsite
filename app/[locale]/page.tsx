@@ -7,6 +7,7 @@ import HomeAbout from "@/components/sections/HomeAbout";
 import HomeFaq from "@/components/sections/HomeFaq";
 import HomeImpact from "@/components/sections/HomeImpact";
 import HomeServices from "@/components/sections/HomeServices";
+import HomeTeam from "@/components/sections/HomeTeam";
 import LogoMarquee from "@/components/sections/LogoMarquee";
 import NewsBar from "@/components/sections/NewsBar";
 import News from "@/components/sections/News";
@@ -40,6 +41,7 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
       <Collected locale={locale} />
       <Testimonials locale={locale} />
       <HomeImpact locale={locale} />
+      <HomeTeam locale={locale} />
       <LogoMarquee
         locale={locale}
        
