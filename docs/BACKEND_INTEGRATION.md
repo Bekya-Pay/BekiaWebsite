@@ -256,14 +256,14 @@ Any other `kind` value is ignored by the grouping and the item will **not** appe
 |---|---|
 | Component | `components/sections/Testimonials.tsx`, `components/ui/TestimonialCard.tsx` |
 | Appears | Home page, after "What we collect" |
-| Look | Up to **3** light cards in a row (stacked on mobile) |
-| Item limit | The site shows the **first 3**. Send them in the order you want |
+| Look | Horizontal autoplaying slider of light cards (1 / 2 / 3 per view on mobile / tablet / desktop) |
+| Item limit | None. **6 to 10** works well. Send them in the order you want |
 
 | Field | Type | Required | Used for |
 |---|---|---|---|
 | `id` | integer | yes | list key |
 | `customer_name` | string | **yes** | name under the quote, and the avatar initial when there is no photo |
-| `feedback_ar` / `feedback_en` | string or null | **yes** (one) | the quote. Keep under about 280 characters so the three cards stay level |
+| `feedback_ar` / `feedback_en` | string or null | **yes** (one) | the quote. Keep under about 280 characters so the cards stay level |
 | `rating` | number 0 to 5, or `null` | no | stars. Rounded to a whole number. `null` shows **no stars** at all |
 | `image` | string (URL) or null | no | customer photo. `null` shows a yellow circle with the first letter of the name |
 
